@@ -1,0 +1,1972 @@
+{
+  "synthetic": true,
+  "_notice": "СИНТЕТИЧЕСКИЕ ДАННЫЕ ДЛЯ ДЕМОНСТРАЦИИ. Не относятся к реальным людям, клиентам или проектам.",
+  "organization": "Демо-организация (синтетическая)",
+  "mode": "with-history",
+  "settings": {
+    "strategy": "BALANCED",
+    "mode": "POOLED",
+    "horizon_start": "2026-12-14",
+    "horizon_days": 42,
+    "org_utc_offset_minutes": 180,
+    "holidays": [
+      "2027-01-01",
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08"
+    ],
+    "time_limit_seconds": 30,
+    "workers": 8,
+    "simulation_runs": 1000,
+    "seed": 42,
+    "confidence_level": 0.8,
+    "uncertainty_pessimistic": 0.5,
+    "optimistic_factor": 0.8,
+    "block_probability": 0.05
+  },
+  "employees": [
+    {
+      "id": "AN-01",
+      "name": "Аналитик №1",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "BPMN": 3,
+        "SQL": 4,
+        "UX-исследования": 4
+      },
+      "focus_factor": 0.75,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-02",
+      "name": "Аналитик №2",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "BPMN": 2,
+        "Регламенты": 3,
+        "Excel/BI": 2,
+        "API-спецификации": 4
+      },
+      "focus_factor": 0.8,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-03",
+      "name": "Аналитик №3",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "Excel/BI": 3,
+        "SQL": 3
+      },
+      "focus_factor": 0.8,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        },
+        {
+          "weekdays": [
+            2
+          ],
+          "start_minute": 840,
+          "duration_minutes": 60
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-04",
+      "name": "Аналитик №4",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "SQL": 3,
+        "UX-исследования": 2,
+        "API-спецификации": 2
+      },
+      "focus_factor": 0.9,
+      "work_start_minute": 540,
+      "work_end_minute": 780,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-05",
+      "name": "Аналитик №5",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "API-спецификации": 4,
+        "BPMN": 3,
+        "UX-исследования": 4,
+        "Excel/BI": 4
+      },
+      "focus_factor": 0.8,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-06",
+      "name": "Аналитик №6",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "Регламенты": 1,
+        "UX-исследования": 3
+      },
+      "focus_factor": 0.8,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        },
+        {
+          "weekdays": [
+            2
+          ],
+          "start_minute": 840,
+          "duration_minutes": 60
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-07",
+      "name": "Аналитик №7",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "Excel/BI": 4,
+        "BPMN": 3
+      },
+      "focus_factor": 0.8,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        }
+      ],
+      "absences": [
+        {
+          "start": "2026-12-21",
+          "end": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "AN-08",
+      "name": "Аналитик №8",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "UX-исследования": 2,
+        "Excel/BI": 1
+      },
+      "focus_factor": 0.75,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-09",
+      "name": "Аналитик №9",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "API-спецификации": 3,
+        "Регламенты": 4,
+        "UX-исследования": 2,
+        "BPMN": 4
+      },
+      "focus_factor": 0.75,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 300,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        },
+        {
+          "weekdays": [
+            2
+          ],
+          "start_minute": 840,
+          "duration_minutes": 60
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-10",
+      "name": "Аналитик №10",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "API-спецификации": 1,
+        "SQL": 3,
+        "BPMN": 3
+      },
+      "focus_factor": 0.8,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-11",
+      "name": "Аналитик №11",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "Excel/BI": 2,
+        "BPMN": 1,
+        "UX-исследования": 1
+      },
+      "focus_factor": 0.75,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-12",
+      "name": "Аналитик №12",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "Регламенты": 3,
+        "Excel/BI": 1,
+        "BPMN": 2,
+        "SQL": 3
+      },
+      "focus_factor": 0.75,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        },
+        {
+          "weekdays": [
+            2
+          ],
+          "start_minute": 840,
+          "duration_minutes": 60
+        }
+      ],
+      "absences": []
+    },
+    {
+      "id": "AN-13",
+      "name": "Аналитик №13",
+      "department": "Аналитический отдел",
+      "role": "Бизнес-аналитик",
+      "skills": {
+        "SQL": 3,
+        "UX-исследования": 4,
+        "Регламенты": 3,
+        "BPMN": 3
+      },
+      "focus_factor": 0.85,
+      "work_start_minute": 540,
+      "work_end_minute": 1080,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "utc_offset_minutes": 180,
+      "max_wip": 3,
+      "meetings": [
+        {
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start_minute": 600,
+          "duration_minutes": 30
+        }
+      ],
+      "absences": [
+        {
+          "start": "2026-12-28",
+          "end": "2027-01-02"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "title": "Задача аналитики 1",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "IN_PROGRESS",
+      "priority": "CRITICAL",
+      "business_value": 8,
+      "complexity": 3,
+      "estimate_hours": 11.0,
+      "remaining_hours": 7.9,
+      "required_skills": {
+        "BPMN": 2
+      },
+      "depends_on": [],
+      "created_at": "2026-11-05",
+      "deadline": "2027-02-07",
+      "deadline_type": "INTERNAL_SLA",
+      "current_assignee": "AN-06"
+    },
+    {
+      "id": "TASK-002",
+      "title": "Задача аналитики 2",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "IN_PROGRESS",
+      "priority": "LOW",
+      "business_value": 5,
+      "complexity": 1,
+      "estimate_hours": 22.1,
+      "remaining_hours": 17.6,
+      "required_skills": {
+        "Excel/BI": 1
+      },
+      "depends_on": [],
+      "created_at": "2026-12-14",
+      "deadline": "2027-01-24",
+      "deadline_type": "SOFT",
+      "current_assignee": "AN-05"
+    },
+    {
+      "id": "TASK-003",
+      "title": "Задача аналитики 3",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "IN_PROGRESS",
+      "priority": "HIGH",
+      "business_value": 5,
+      "complexity": 4,
+      "estimate_hours": 4.1,
+      "remaining_hours": 3.2,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-29",
+      "deadline": "2027-01-26",
+      "deadline_type": "SOFT",
+      "current_assignee": "AN-03"
+    },
+    {
+      "id": "TASK-004",
+      "title": "Задача аналитики 4",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "IN_PROGRESS",
+      "priority": "HIGH",
+      "business_value": 8,
+      "complexity": 4,
+      "estimate_hours": 16.3,
+      "remaining_hours": 12.2,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-12-14",
+      "deadline": "2027-02-09",
+      "deadline_type": "HARD",
+      "current_assignee": "AN-05"
+    },
+    {
+      "id": "TASK-005",
+      "title": "Задача аналитики 5",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "IN_PROGRESS",
+      "priority": "LOW",
+      "business_value": 9,
+      "complexity": 2,
+      "estimate_hours": 33.2,
+      "remaining_hours": 20.1,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-22",
+      "deadline_type": "NONE",
+      "current_assignee": "AN-03"
+    },
+    {
+      "id": "TASK-006",
+      "title": "Задача аналитики 6",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "READY",
+      "priority": "HIGH",
+      "business_value": 8,
+      "complexity": 4,
+      "estimate_hours": 11.2,
+      "remaining_hours": 11.2,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-12-08",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-007",
+      "title": "Задача аналитики 7",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "READY",
+      "priority": "MEDIUM",
+      "business_value": 4,
+      "complexity": 2,
+      "estimate_hours": 16.7,
+      "remaining_hours": 16.7,
+      "required_skills": {
+        "UX-исследования": 3
+      },
+      "depends_on": [],
+      "created_at": "2026-11-07",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-008",
+      "title": "Задача аналитики 8",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "READY",
+      "priority": "MEDIUM",
+      "business_value": 9,
+      "complexity": 4,
+      "estimate_hours": 8.6,
+      "remaining_hours": 8.6,
+      "required_skills": {
+        "BPMN": 2
+      },
+      "depends_on": [],
+      "created_at": "2026-11-26",
+      "deadline": "2027-01-19",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-009",
+      "title": "Задача аналитики 9",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "READY",
+      "priority": "MEDIUM",
+      "business_value": 7,
+      "complexity": 1,
+      "estimate_hours": 26.1,
+      "remaining_hours": 26.1,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-27",
+      "deadline": "2027-01-05",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-010",
+      "title": "Задача аналитики 10",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "READY",
+      "priority": "MEDIUM",
+      "business_value": 5,
+      "complexity": 3,
+      "estimate_hours": 40.4,
+      "remaining_hours": 40.4,
+      "required_skills": {
+        "UX-исследования": 3
+      },
+      "depends_on": [
+        "TASK-003"
+      ],
+      "created_at": "2026-12-09",
+      "deadline": "2027-02-03",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-011",
+      "title": "Задача аналитики 11",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "READY",
+      "priority": "MEDIUM",
+      "business_value": 3,
+      "complexity": 2,
+      "estimate_hours": 8.7,
+      "remaining_hours": 8.7,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-12-11",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-012",
+      "title": "Задача аналитики 12",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "READY",
+      "priority": "LOW",
+      "business_value": 2,
+      "complexity": 4,
+      "estimate_hours": 39.2,
+      "remaining_hours": 39.2,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-007"
+      ],
+      "created_at": "2026-11-07",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-013",
+      "title": "Задача аналитики 13",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "READY",
+      "priority": "CRITICAL",
+      "business_value": 4,
+      "complexity": 2,
+      "estimate_hours": 7.7,
+      "remaining_hours": 7.7,
+      "required_skills": {
+        "BPMN": 2
+      },
+      "depends_on": [],
+      "created_at": "2026-11-13",
+      "deadline": "2027-01-31",
+      "deadline_type": "INTERNAL_SLA"
+    },
+    {
+      "id": "TASK-014",
+      "title": "Задача аналитики 14",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "READY",
+      "priority": "MEDIUM",
+      "business_value": 10,
+      "complexity": 5,
+      "estimate_hours": 11.3,
+      "remaining_hours": 11.3,
+      "required_skills": {
+        "Excel/BI": 1
+      },
+      "depends_on": [
+        "TASK-003"
+      ],
+      "created_at": "2026-11-26",
+      "deadline": "2027-01-20",
+      "deadline_type": "INTERNAL_SLA"
+    },
+    {
+      "id": "TASK-015",
+      "title": "Задача аналитики 15",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "READY",
+      "priority": "HIGH",
+      "business_value": 3,
+      "complexity": 2,
+      "estimate_hours": 21.8,
+      "remaining_hours": 21.8,
+      "required_skills": {
+        "API-спецификации": 3
+      },
+      "depends_on": [],
+      "created_at": "2026-11-11",
+      "deadline": "2027-01-27",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-016",
+      "title": "Задача аналитики 16",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 6,
+      "complexity": 3,
+      "estimate_hours": 11.2,
+      "remaining_hours": 11.2,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-012"
+      ],
+      "created_at": "2026-11-17",
+      "deadline": "2027-02-03",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-017",
+      "title": "Задача аналитики 17",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 2,
+      "complexity": 3,
+      "estimate_hours": 4.0,
+      "remaining_hours": 4.0,
+      "required_skills": {
+        "BPMN": 2
+      },
+      "depends_on": [],
+      "created_at": "2026-12-11",
+      "deadline": "2027-01-14",
+      "deadline_type": "INTERNAL_SLA"
+    },
+    {
+      "id": "TASK-018",
+      "title": "Задача аналитики 18",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 9,
+      "complexity": 3,
+      "estimate_hours": 4.0,
+      "remaining_hours": 4.0,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-011"
+      ],
+      "created_at": "2026-11-19",
+      "deadline": "2027-01-13",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-019",
+      "title": "Задача аналитики 19",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 7,
+      "complexity": 3,
+      "estimate_hours": 3.9,
+      "remaining_hours": 3.9,
+      "required_skills": {
+        "BPMN": 2
+      },
+      "depends_on": [
+        "TASK-010",
+        "TASK-011"
+      ],
+      "created_at": "2026-11-30",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-020",
+      "title": "Задача аналитики 20",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 7,
+      "complexity": 4,
+      "estimate_hours": 13.2,
+      "remaining_hours": 13.2,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-017"
+      ],
+      "created_at": "2026-12-09",
+      "deadline": "2027-02-03",
+      "deadline_type": "INTERNAL_SLA"
+    },
+    {
+      "id": "TASK-021",
+      "title": "Задача аналитики 21",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 7,
+      "complexity": 5,
+      "estimate_hours": 5.9,
+      "remaining_hours": 5.9,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-015"
+      ],
+      "created_at": "2026-11-08",
+      "deadline": "2027-01-15",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-022",
+      "title": "Задача аналитики 22",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 6,
+      "complexity": 3,
+      "estimate_hours": 3.7,
+      "remaining_hours": 3.7,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-13",
+      "deadline": "2027-01-11",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-023",
+      "title": "Задача аналитики 23",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 3,
+      "complexity": 1,
+      "estimate_hours": 7.7,
+      "remaining_hours": 7.7,
+      "required_skills": {
+        "Excel/BI": 1
+      },
+      "depends_on": [],
+      "created_at": "2026-12-13",
+      "deadline": "2027-02-04",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-024",
+      "title": "Задача аналитики 24",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "BACKLOG",
+      "priority": "LOW",
+      "business_value": 10,
+      "complexity": 1,
+      "estimate_hours": 8.3,
+      "remaining_hours": 8.3,
+      "required_skills": {
+        "Регламенты": 1
+      },
+      "depends_on": [
+        "TASK-004",
+        "TASK-023"
+      ],
+      "created_at": "2026-11-29",
+      "deadline": "2027-01-22",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-025",
+      "title": "Задача аналитики 25",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 2,
+      "complexity": 5,
+      "estimate_hours": 33.6,
+      "remaining_hours": 33.6,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-30",
+      "deadline": "2027-01-04",
+      "deadline_type": "INTERNAL_SLA"
+    },
+    {
+      "id": "TASK-026",
+      "title": "Задача аналитики 26",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 10,
+      "complexity": 5,
+      "estimate_hours": 8.4,
+      "remaining_hours": 8.4,
+      "required_skills": {
+        "Excel/BI": 3
+      },
+      "depends_on": [
+        "TASK-009",
+        "TASK-023"
+      ],
+      "created_at": "2026-11-14",
+      "deadline": "2027-01-29",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-027",
+      "title": "Задача аналитики 27",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "BACKLOG",
+      "priority": "CRITICAL",
+      "business_value": 9,
+      "complexity": 4,
+      "estimate_hours": 23.1,
+      "remaining_hours": 23.1,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-017",
+        "TASK-021"
+      ],
+      "created_at": "2026-12-08",
+      "deadline": "2027-02-12",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-028",
+      "title": "Задача аналитики 28",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "BACKLOG",
+      "priority": "LOW",
+      "business_value": 5,
+      "complexity": 2,
+      "estimate_hours": 7.5,
+      "remaining_hours": 7.5,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-025"
+      ],
+      "created_at": "2026-12-13",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-029",
+      "title": "Задача аналитики 29",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "BACKLOG",
+      "priority": "LOW",
+      "business_value": 4,
+      "complexity": 4,
+      "estimate_hours": 6.3,
+      "remaining_hours": 6.3,
+      "required_skills": {
+        "Excel/BI": 3
+      },
+      "depends_on": [
+        "TASK-002"
+      ],
+      "created_at": "2026-12-07",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-030",
+      "title": "Задача аналитики 30",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 8,
+      "complexity": 3,
+      "estimate_hours": 3.8,
+      "remaining_hours": 3.8,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-30",
+      "deadline": "2027-01-06",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-031",
+      "title": "Задача аналитики 31",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 9,
+      "complexity": 1,
+      "estimate_hours": 12.8,
+      "remaining_hours": 12.8,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-028"
+      ],
+      "created_at": "2026-11-09",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-032",
+      "title": "Задача аналитики 32",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 7,
+      "complexity": 3,
+      "estimate_hours": 33.8,
+      "remaining_hours": 33.8,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-12-04",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-033",
+      "title": "Задача аналитики 33",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "BACKLOG",
+      "priority": "CRITICAL",
+      "business_value": 10,
+      "complexity": 2,
+      "estimate_hours": 7.5,
+      "remaining_hours": 7.5,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-013",
+        "TASK-027"
+      ],
+      "created_at": "2026-11-29",
+      "deadline": "2027-02-07",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-034",
+      "title": "Задача аналитики 34",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 6,
+      "complexity": 4,
+      "estimate_hours": 40.9,
+      "remaining_hours": 40.9,
+      "required_skills": {
+        "BPMN": 3
+      },
+      "depends_on": [],
+      "created_at": "2026-11-30",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-035",
+      "title": "Задача аналитики 35",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 4,
+      "complexity": 1,
+      "estimate_hours": 5.4,
+      "remaining_hours": 5.4,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-006",
+        "TASK-027"
+      ],
+      "created_at": "2026-11-13",
+      "deadline": "2027-01-15",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-036",
+      "title": "Задача аналитики 36",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "BACKLOG",
+      "priority": "CRITICAL",
+      "business_value": 5,
+      "complexity": 3,
+      "estimate_hours": 16.6,
+      "remaining_hours": 16.6,
+      "required_skills": {
+        "Excel/BI": 3
+      },
+      "depends_on": [
+        "TASK-026",
+        "TASK-029"
+      ],
+      "created_at": "2026-11-29",
+      "deadline": "2027-02-12",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-037",
+      "title": "Задача аналитики 37",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "BACKLOG",
+      "priority": "LOW",
+      "business_value": 4,
+      "complexity": 1,
+      "estimate_hours": 25.0,
+      "remaining_hours": 25.0,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-036"
+      ],
+      "created_at": "2026-11-21",
+      "deadline": "2027-01-28",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-038",
+      "title": "Задача аналитики 38",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 9,
+      "complexity": 3,
+      "estimate_hours": 33.7,
+      "remaining_hours": 33.7,
+      "required_skills": {
+        "BPMN": 2
+      },
+      "depends_on": [
+        "TASK-016",
+        "TASK-018"
+      ],
+      "created_at": "2026-11-23",
+      "deadline": "2027-01-10",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-039",
+      "title": "Задача аналитики 39",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 8,
+      "complexity": 4,
+      "estimate_hours": 4.1,
+      "remaining_hours": 4.1,
+      "required_skills": {
+        "UX-исследования": 3
+      },
+      "depends_on": [
+        "TASK-023"
+      ],
+      "created_at": "2026-11-13",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-040",
+      "title": "Задача аналитики 40",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 5,
+      "complexity": 3,
+      "estimate_hours": 23.5,
+      "remaining_hours": 23.5,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-08",
+      "deadline": "2027-01-09",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-041",
+      "title": "Задача аналитики 41",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "BACKLOG",
+      "priority": "CRITICAL",
+      "business_value": 4,
+      "complexity": 2,
+      "estimate_hours": 6.1,
+      "remaining_hours": 6.1,
+      "required_skills": {
+        "Excel/BI": 2
+      },
+      "depends_on": [],
+      "created_at": "2026-11-18",
+      "deadline": "2027-01-21",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-042",
+      "title": "Задача аналитики 42",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 4,
+      "complexity": 3,
+      "estimate_hours": 16.9,
+      "remaining_hours": 16.9,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-17",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-043",
+      "title": "Задача аналитики 43",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 10,
+      "complexity": 5,
+      "estimate_hours": 40.0,
+      "remaining_hours": 40.0,
+      "required_skills": {
+        "API-спецификации": 1
+      },
+      "depends_on": [
+        "TASK-018",
+        "TASK-022"
+      ],
+      "created_at": "2026-11-11",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-044",
+      "title": "Задача аналитики 44",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 4,
+      "complexity": 3,
+      "estimate_hours": 9.3,
+      "remaining_hours": 9.3,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-042"
+      ],
+      "created_at": "2026-12-04",
+      "deadline": "2027-01-10",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-045",
+      "title": "Задача аналитики 45",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "BACKLOG",
+      "priority": "CRITICAL",
+      "business_value": 9,
+      "complexity": 4,
+      "estimate_hours": 30.0,
+      "remaining_hours": 30.0,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-16",
+      "deadline": "2027-02-04",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-046",
+      "title": "Задача аналитики 46",
+      "project": "CRM-модернизация",
+      "customer": "Заказчик 1 (синтетический)",
+      "task_type": "SPECIFICATION",
+      "status": "BACKLOG",
+      "priority": "CRITICAL",
+      "business_value": 9,
+      "complexity": 5,
+      "estimate_hours": 42.9,
+      "remaining_hours": 42.9,
+      "required_skills": {
+        "API-спецификации": 2
+      },
+      "depends_on": [
+        "TASK-031",
+        "TASK-044"
+      ],
+      "created_at": "2026-11-12",
+      "deadline": "2027-01-25",
+      "deadline_type": "HARD"
+    },
+    {
+      "id": "TASK-047",
+      "title": "Задача аналитики 47",
+      "project": "Отчётность ЦБ",
+      "customer": "Заказчик 2 (синтетический)",
+      "task_type": "MODELING",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 5,
+      "complexity": 5,
+      "estimate_hours": 11.1,
+      "remaining_hours": 11.1,
+      "required_skills": {},
+      "depends_on": [
+        "TASK-016"
+      ],
+      "created_at": "2026-12-09",
+      "deadline_type": "NONE"
+    },
+    {
+      "id": "TASK-048",
+      "title": "Задача аналитики 48",
+      "project": "Интеграция с ERP",
+      "customer": "Заказчик 3 (синтетический)",
+      "task_type": "DATA_QUALITY",
+      "status": "BACKLOG",
+      "priority": "MEDIUM",
+      "business_value": 7,
+      "complexity": 5,
+      "estimate_hours": 26.3,
+      "remaining_hours": 26.3,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-11-12",
+      "deadline": "2027-01-23",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-049",
+      "title": "Задача аналитики 49",
+      "project": "Мобильное приложение",
+      "customer": "Заказчик 4 (синтетический)",
+      "task_type": "DOCUMENTATION",
+      "status": "BACKLOG",
+      "priority": "LOW",
+      "business_value": 5,
+      "complexity": 1,
+      "estimate_hours": 17.4,
+      "remaining_hours": 17.4,
+      "required_skills": {},
+      "depends_on": [],
+      "created_at": "2026-12-14",
+      "deadline": "2027-01-16",
+      "deadline_type": "SOFT"
+    },
+    {
+      "id": "TASK-050",
+      "title": "Задача аналитики 50",
+      "project": "Аналитика продаж",
+      "customer": "Заказчик 5 (синтетический)",
+      "task_type": "ANALYSIS",
+      "status": "BACKLOG",
+      "priority": "HIGH",
+      "business_value": 7,
+      "complexity": 4,
+      "estimate_hours": null,
+      "remaining_hours": null,
+      "required_skills": {
+        "Excel/BI": 1
+      },
+      "depends_on": [
+        "TASK-012",
+        "TASK-038"
+      ],
+      "created_at": "2026-11-26",
+      "deadline": "2027-01-13",
+      "deadline_type": "HARD"
+    }
+  ],
+  "history": [
+    {
+      "id": "HIST-001",
+      "estimate_hours": 3.9,
+      "actual_hours": 5.5,
+      "task_type": "SPECIFICATION",
+      "complexity": 4
+    },
+    {
+      "id": "HIST-002",
+      "estimate_hours": 11.8,
+      "actual_hours": 10.9,
+      "task_type": "MODELING",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-003",
+      "estimate_hours": 5.5,
+      "actual_hours": 4.9,
+      "task_type": "DATA_QUALITY",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-004",
+      "estimate_hours": 22.2,
+      "actual_hours": 32.6,
+      "task_type": "DOCUMENTATION",
+      "complexity": 3
+    },
+    {
+      "id": "HIST-005",
+      "estimate_hours": 16.0,
+      "actual_hours": 17.4,
+      "task_type": "ANALYSIS",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-006",
+      "estimate_hours": 6.4,
+      "actual_hours": 5.9,
+      "task_type": "SPECIFICATION",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-007",
+      "estimate_hours": 25.0,
+      "actual_hours": 33.6,
+      "task_type": "MODELING",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-008",
+      "estimate_hours": 14.9,
+      "actual_hours": 26.6,
+      "task_type": "DATA_QUALITY",
+      "complexity": 4
+    },
+    {
+      "id": "HIST-009",
+      "estimate_hours": 5.5,
+      "actual_hours": 2.8,
+      "task_type": "DOCUMENTATION",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-010",
+      "estimate_hours": 22.2,
+      "actual_hours": 34.2,
+      "task_type": "ANALYSIS",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-011",
+      "estimate_hours": 15.5,
+      "actual_hours": 19.6,
+      "task_type": "SPECIFICATION",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-012",
+      "estimate_hours": 6.4,
+      "actual_hours": 6.8,
+      "task_type": "MODELING",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-013",
+      "estimate_hours": 21.6,
+      "actual_hours": 31.5,
+      "task_type": "DATA_QUALITY",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-014",
+      "estimate_hours": 26.1,
+      "actual_hours": 33.4,
+      "task_type": "DOCUMENTATION",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-015",
+      "estimate_hours": 6.0,
+      "actual_hours": 8.4,
+      "task_type": "ANALYSIS",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-016",
+      "estimate_hours": 3.8,
+      "actual_hours": 4.3,
+      "task_type": "SPECIFICATION",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-017",
+      "estimate_hours": 24.4,
+      "actual_hours": 28.3,
+      "task_type": "MODELING",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-018",
+      "estimate_hours": 24.1,
+      "actual_hours": 24.1,
+      "task_type": "DATA_QUALITY",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-019",
+      "estimate_hours": 8.4,
+      "actual_hours": 11.4,
+      "task_type": "DOCUMENTATION",
+      "complexity": 4
+    },
+    {
+      "id": "HIST-020",
+      "estimate_hours": 6.6,
+      "actual_hours": 9.1,
+      "task_type": "ANALYSIS",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-021",
+      "estimate_hours": 4.1,
+      "actual_hours": 5.1,
+      "task_type": "SPECIFICATION",
+      "complexity": 3
+    },
+    {
+      "id": "HIST-022",
+      "estimate_hours": 10.9,
+      "actual_hours": 12.9,
+      "task_type": "MODELING",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-023",
+      "estimate_hours": 13.1,
+      "actual_hours": 11.9,
+      "task_type": "DATA_QUALITY",
+      "complexity": 4
+    },
+    {
+      "id": "HIST-024",
+      "estimate_hours": 23.7,
+      "actual_hours": 30.7,
+      "task_type": "DOCUMENTATION",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-025",
+      "estimate_hours": 24.1,
+      "actual_hours": 22.5,
+      "task_type": "ANALYSIS",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-026",
+      "estimate_hours": 4.0,
+      "actual_hours": 4.6,
+      "task_type": "SPECIFICATION",
+      "complexity": 3
+    },
+    {
+      "id": "HIST-027",
+      "estimate_hours": 7.4,
+      "actual_hours": 7.3,
+      "task_type": "MODELING",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-028",
+      "estimate_hours": 4.1,
+      "actual_hours": 4.1,
+      "task_type": "DATA_QUALITY",
+      "complexity": 3
+    },
+    {
+      "id": "HIST-029",
+      "estimate_hours": 5.4,
+      "actual_hours": 4.8,
+      "task_type": "DOCUMENTATION",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-030",
+      "estimate_hours": 11.5,
+      "actual_hours": 13.7,
+      "task_type": "ANALYSIS",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-031",
+      "estimate_hours": 12.4,
+      "actual_hours": 11.7,
+      "task_type": "SPECIFICATION",
+      "complexity": 3
+    },
+    {
+      "id": "HIST-032",
+      "estimate_hours": 16.2,
+      "actual_hours": 20.0,
+      "task_type": "MODELING",
+      "complexity": 4
+    },
+    {
+      "id": "HIST-033",
+      "estimate_hours": 6.5,
+      "actual_hours": 6.1,
+      "task_type": "DATA_QUALITY",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-034",
+      "estimate_hours": 6.4,
+      "actual_hours": 7.4,
+      "task_type": "DOCUMENTATION",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-035",
+      "estimate_hours": 14.8,
+      "actual_hours": 16.5,
+      "task_type": "ANALYSIS",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-036",
+      "estimate_hours": 7.5,
+      "actual_hours": 9.7,
+      "task_type": "SPECIFICATION",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-037",
+      "estimate_hours": 17.0,
+      "actual_hours": 19.3,
+      "task_type": "MODELING",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-038",
+      "estimate_hours": 8.4,
+      "actual_hours": 11.4,
+      "task_type": "DATA_QUALITY",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-039",
+      "estimate_hours": 8.2,
+      "actual_hours": 6.1,
+      "task_type": "DOCUMENTATION",
+      "complexity": 4
+    },
+    {
+      "id": "HIST-040",
+      "estimate_hours": 6.5,
+      "actual_hours": 8.5,
+      "task_type": "ANALYSIS",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-041",
+      "estimate_hours": 23.9,
+      "actual_hours": 32.2,
+      "task_type": "SPECIFICATION",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-042",
+      "estimate_hours": 11.4,
+      "actual_hours": 15.5,
+      "task_type": "MODELING",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-043",
+      "estimate_hours": 17.2,
+      "actual_hours": 38.8,
+      "task_type": "DATA_QUALITY",
+      "complexity": 3
+    },
+    {
+      "id": "HIST-044",
+      "estimate_hours": 16.0,
+      "actual_hours": 27.7,
+      "task_type": "DOCUMENTATION",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-045",
+      "estimate_hours": 5.6,
+      "actual_hours": 9.1,
+      "task_type": "ANALYSIS",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-046",
+      "estimate_hours": 11.6,
+      "actual_hours": 8.1,
+      "task_type": "SPECIFICATION",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-047",
+      "estimate_hours": 14.5,
+      "actual_hours": 11.6,
+      "task_type": "MODELING",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-048",
+      "estimate_hours": 6.6,
+      "actual_hours": 3.7,
+      "task_type": "DATA_QUALITY",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-049",
+      "estimate_hours": 6.5,
+      "actual_hours": 7.6,
+      "task_type": "DOCUMENTATION",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-050",
+      "estimate_hours": 7.4,
+      "actual_hours": 6.2,
+      "task_type": "ANALYSIS",
+      "complexity": 2
+    },
+    {
+      "id": "HIST-051",
+      "estimate_hours": 7.5,
+      "actual_hours": 6.6,
+      "task_type": "SPECIFICATION",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-052",
+      "estimate_hours": 5.6,
+      "actual_hours": 5.2,
+      "task_type": "MODELING",
+      "complexity": 4
+    },
+    {
+      "id": "HIST-053",
+      "estimate_hours": 21.8,
+      "actual_hours": 14.7,
+      "task_type": "DATA_QUALITY",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-054",
+      "estimate_hours": 17.4,
+      "actual_hours": 21.5,
+      "task_type": "DOCUMENTATION",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-055",
+      "estimate_hours": 3.9,
+      "actual_hours": 7.5,
+      "task_type": "ANALYSIS",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-056",
+      "estimate_hours": 14.8,
+      "actual_hours": 16.0,
+      "task_type": "SPECIFICATION",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-057",
+      "estimate_hours": 14.9,
+      "actual_hours": 17.6,
+      "task_type": "MODELING",
+      "complexity": 4
+    },
+    {
+      "id": "HIST-058",
+      "estimate_hours": 6.5,
+      "actual_hours": 9.1,
+      "task_type": "DATA_QUALITY",
+      "complexity": 1
+    },
+    {
+      "id": "HIST-059",
+      "estimate_hours": 5.7,
+      "actual_hours": 8.1,
+      "task_type": "DOCUMENTATION",
+      "complexity": 5
+    },
+    {
+      "id": "HIST-060",
+      "estimate_hours": 4.2,
+      "actual_hours": 3.1,
+      "task_type": "ANALYSIS",
+      "complexity": 4
+    }
+  ]
+}

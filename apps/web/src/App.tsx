@@ -1,0 +1,161 @@
+import { useCallback, useEffect, useState } from "react";
+import { getToken, loadInput, me as fetchMe, runPlan, setToken, ApiError, type Me } from "./api";
+import { Backlog } from "./pages/Backlog";
+import { Capacity } from "./pages/Capacity";
+import { Dashboard } from "./pages/Dashboard";
+import { Forecast } from "./pages/Forecast";
+import { Login } from "./pages/Login";
+import { PlanView } from "./pages/PlanView";
+import { Settings } from "./pages/Settings";
+import { Team } from "./pages/Team";
+import { Tasks } from "./pages/Tasks";
+import { History } from "./pages/History";
+import type { PlanResult, PlanningInput } from "./types";
+import { STATUS_LABEL } from "./format";
+
+type Page = "dashboard" | "backlog" | "tasks" | "history" | "plan" | "forecast" | "capacity" | "settings" | "team";
+
+const PAGES: { id: Page; label: string }[] = [
+  { id: "dashboard", label: "Обзор" },
+  { id: "backlog", label: "Бэклог" },
+  { id: "tasks", label: "Задачи" },
+  { id: "plan", label: "План ресурсов" },
+  { id: "forecast", label: "Прогноз" },
+  { id: "capacity", label: "Мощность" },
+  { id: "history", label: "История" },
+  { id: "settings", label: "Настройки" },
+  { id: "team", label: "Команда" },
+];
+
+export default function App() {
+  const [me, setMe] = useState<Me | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [page, setPage] = useState<Page>("dashboard");
+  const [input, setInput] = useState<PlanningInput | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [result, setResult] = useState<PlanResult | null>(null);
+  const [running, setRunning] = useState(false);
+  const [stage, setStage] = useState("");
+  const [runError, setRunError] = useState<string | null>(null);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  const logout = useCallback(() => {
+    setToken(null);
+    setMe(null);
+    setInput(null);
+    setResult(null);
+  }, []);
+
+  const loadData = useCallback(async () => {
+    setLoadError(null);
+    try {
+      setInput(await loadInput());
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) logout();
+      else setLoadError(e instanceof Error ? e.message : String(e));
+    }
+  }, [logout]);
+
+  // Проверка сохранённого токена при старте.
+  useEffect(() => {
+    if (!getToken()) {
+      setAuthChecked(true);
+      return;
+    }
+    fetchMe()
+      .then(setMe)
+      .catch(() => setToken(null))
+      .finally(() => setAuthChecked(true));
+  }, []);
+
+  useEffect(() => {
+    if (me) void loadData();
+  }, [me, loadData]);
+
+  const distribute = async () => {
+    if (!input || running) return;
+    setRunning(true);
+    setRunError(null);
+    setStage("Отправка задания");
+    try {
+      setResult(await runPlan(input, setStage));
+      setPage("plan");
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) logout();
+      else setRunError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setRunning(false);
+    }
+  };
+
+  if (!authChecked) return <div className="banner">Проверка входа…</div>;
+  if (!me) return <Login onAuthed={() => void fetchMe().then(setMe)} />;
+
+  return (
+    <div className="app">
+      <aside className="sidebar">
+        <div className="brand">ResourceFlow AI</div>
+        <nav>
+          {PAGES.map((p) => (
+            <button key={p.id} className={page === p.id ? "nav active" : "nav"} onClick={() => setPage(p.id)}>
+              {p.label}
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-foot">
+          <p className="small">{me.name}<br /><span className="muted">{me.email}</span></p>
+          <button className="ghost" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+            {theme === "light" ? "Тёмная тема" : "Светлая тема"}
+          </button>
+          <button className="ghost" onClick={logout}>Выйти</button>
+          <p className="muted small">Данные демонстрационные и синтетические.</p>
+        </div>
+      </aside>
+
+      <main>
+        <header className="topbar">
+          <div>
+            <h1>{PAGES.find((p) => p.id === page)?.label}</h1>
+            {result && (
+              <span className={`status status-${result.status.toLowerCase()}`}>
+                {STATUS_LABEL[result.status] ?? result.status}
+                {result.relaxed ? " · со смягчением дедлайнов" : ""}
+              </span>
+            )}
+          </div>
+          {me.role !== "VIEWER" && (
+            <button className="primary" onClick={distribute} disabled={!input || running}>
+              {running ? `Расчёт: ${stage}…` : "Распределить задачи"}
+            </button>
+          )}
+        </header>
+
+        {runError && <div className="banner error" role="alert">Ошибка расчёта: {runError}</div>}
+        {loadError && <div className="banner error" role="alert">Не удалось загрузить данные: {loadError}</div>}
+        {!input && !loadError && <div className="banner">Загрузка данных…</div>}
+
+        {page === "team" && <section className="content"><Team me={me} /></section>}
+        {page === "tasks" && <section className="content"><Tasks canEdit={me.role !== "VIEWER"} /></section>}
+        {page === "history" && (
+          <section className="content">
+            <History isAdmin={me.role === "ADMIN"} onOpen={(r) => { setResult(r); setPage("plan"); }} />
+          </section>
+        )}
+        {input && page !== "team" && page !== "tasks" && page !== "history" && (
+          <section className="content">
+            {page === "dashboard" && <Dashboard input={input} result={result} onRun={distribute} running={running} />}
+            {page === "backlog" && <Backlog input={input} result={result} />}
+            {page === "plan" && <PlanView input={input} result={result} onRun={distribute} running={running} />}
+            {page === "forecast" && <Forecast result={result} />}
+            {page === "capacity" && <Capacity input={input} />}
+            {page === "settings" && <Settings input={input} onChange={(next) => setInput(next)} />}
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}

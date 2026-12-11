@@ -1,0 +1,84 @@
+{
+  "measured_at": "2026-12-11",
+  "machine": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "cpu_count": 16
+  },
+  "instances": "random, seeded (1000 + employees), horizon 42 days, see benchmark.py",
+  "rows": [
+    {
+      "employees": 13,
+      "tasks": 50,
+      "status": "FEASIBLE",
+      "solver_status": "FEASIBLE",
+      "solver_variables": 153389,
+      "solver_constraints": 83553,
+      "assigned": 50,
+      "unscheduled": 0,
+      "validation_valid": true,
+      "validation_violations": 0,
+      "objective_cpsat": 0.084977,
+      "objective_heuristic": 0.084912,
+      "wall_time_s": 33.12,
+      "timings_s": {
+        "prepare": 0.005,
+        "priorities": 0.007,
+        "heuristic": 0.011,
+        "cpsat": 33.093,
+        "solve_total": 33.095,
+        "forecast": 33.109
+      },
+      "process_rss_mb": 201.3,
+      "time_limit_s": 30.0
+    },
+    {
+      "employees": 50,
+      "tasks": 500,
+      "status": "UNKNOWN",
+      "solver_status": "SKIPPED_MODEL_TOO_LARGE",
+      "solver_variables": null,
+      "solver_constraints": null,
+      "assigned": 500,
+      "unscheduled": 0,
+      "validation_valid": true,
+      "validation_violations": 0,
+      "objective_cpsat": null,
+      "objective_heuristic": 0.20747,
+      "wall_time_s": 1.33,
+      "timings_s": {
+        "prepare": 0.125,
+        "priorities": 0.138,
+        "heuristic": 0.272,
+        "solve_total": 0.367,
+        "forecast": 0.493
+      },
+      "process_rss_mb": 199.2,
+      "time_limit_s": 30.0
+    },
+    {
+      "employees": 100,
+      "tasks": 1000,
+      "status": "INFEASIBLE",
+      "solver_status": "SKIPPED_MODEL_TOO_LARGE",
+      "solver_variables": null,
+      "solver_constraints": null,
+      "assigned": 998,
+      "unscheduled": 2,
+      "validation_valid": true,
+      "validation_violations": 0,
+      "objective_cpsat": null,
+      "objective_heuristic": 0.243813,
+      "wall_time_s": 6.3,
+      "timings_s": {
+        "prepare": 0.512,
+        "priorities": 0.549,
+        "heuristic": 1.597,
+        "solve_total": 2.495,
+        "forecast": 2.758
+      },
+      "process_rss_mb": 125.5,
+      "time_limit_s": 30.0
+    }
+  ]
+}

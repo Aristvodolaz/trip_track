@@ -1,0 +1,211 @@
+import { useEffect, useState } from "react";
+import {
+  createTask,
+  deleteTask,
+  DEADLINE_TYPE_OPTIONS,
+  listTasks,
+  PRIORITY_OPTIONS,
+  TASK_STATUS_OPTIONS,
+  updateTask,
+  type TaskRow,
+} from "../api";
+
+const DEADLINE_LABEL: Record<string, string> = { HARD: "жёсткий", SOFT: "желательный", NONE: "нет", INTERNAL_SLA: "внутренний SLA" };
+const STATUS_TEXT: Record<string, string> = {
+  BACKLOG: "Бэклог", READY: "Готова", PLANNED: "Запланирована", IN_PROGRESS: "В работе",
+  BLOCKED: "Заблокирована", REVIEW: "На проверке", DONE: "Готово", CANCELLED: "Отменена",
+};
+const PRIORITY_TEXT: Record<string, string> = { CRITICAL: "Критичный", HIGH: "Высокий", MEDIUM: "Средний", LOW: "Низкий" };
+
+const dateOnly = (d: string | null) => (d ? d.slice(0, 10) : "");
+const parseCodes = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
+
+export function Tasks({ canEdit }: { canEdit: boolean }) {
+  const [tasks, setTasks] = useState<TaskRow[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [refresh, setRefresh] = useState(0);
+
+  // форма создания
+  const [code, setCode] = useState("");
+  const [title, setTitle] = useState("");
+  const [estimate, setEstimate] = useState("");
+  const [deadline, setDeadline] = useState("");
+  const [deadlineType, setDeadlineType] = useState<string>("NONE");
+  const [priority, setPriority] = useState<string>("MEDIUM");
+  const [deps, setDeps] = useState("");
+
+  useEffect(() => {
+    listTasks()
+      .then((list) => {
+        setTasks(list);
+        setSelectedId((cur) => (cur && list.some((t) => t.id === cur) ? cur : null));
+      })
+      .catch((e: Error) => setError(e.message));
+  }, [refresh]);
+
+  const selected = tasks.find((t) => t.id === selectedId) ?? null;
+  const run = async (fn: () => Promise<unknown>, after?: () => void) => {
+    setError(null);
+    try {
+      await fn();
+      after?.();
+      setRefresh((n) => n + 1);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  };
+
+  const create = (e: React.FormEvent) => {
+    e.preventDefault();
+    void run(
+      () =>
+        createTask({
+          code,
+          title,
+          priority,
+          estimateHours: estimate === "" ? undefined : Number(estimate),
+          deadline: deadline || undefined,
+          deadlineType,
+          dependsOn: parseCodes(deps),
+        }),
+      () => {
+        setCode(""); setTitle(""); setEstimate(""); setDeadline(""); setDeps("");
+      },
+    );
+  };
+
+  return (
+    <div className="stack">
+      {error && <div className="banner error" role="alert">{error}</div>}
+
+      <div className="team-grid">
+        <div className="card">
+          <h3>Задачи ({tasks.length})</h3>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Код</th><th>Название</th><th>Статус</th><th>Приоритет</th><th>Оценка, ч</th><th>Срок</th></tr>
+              </thead>
+              <tbody>
+                {tasks.map((t) => (
+                  <tr key={t.id} onClick={() => setSelectedId(t.id)} className={t.id === selectedId ? "selected" : undefined} style={{ cursor: "pointer" }}>
+                    <td>{t.code}</td>
+                    <td>{t.title}</td>
+                    <td>{STATUS_TEXT[t.status] ?? t.status}</td>
+                    <td>{PRIORITY_TEXT[t.priority] ?? t.priority}</td>
+                    <td>{t.estimateHours ?? "—"}</td>
+                    <td>{dateOnly(t.deadline) || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {canEdit && (
+            <form className="stack" onSubmit={create}>
+              <h4>Новая задача</h4>
+              <input placeholder="код, например TASK-051" value={code} onChange={(e) => setCode(e.target.value)} required />
+              <input placeholder="название" value={title} onChange={(e) => setTitle(e.target.value)} required minLength={2} />
+              <input placeholder="оценка, часов" type="number" min={0} step={0.5} value={estimate} onChange={(e) => setEstimate(e.target.value)} />
+              <input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} aria-label="срок" />
+              <select value={deadlineType} onChange={(e) => setDeadlineType(e.target.value)} aria-label="тип срока">
+                {DEADLINE_TYPE_OPTIONS.map((d) => <option key={d} value={d}>{DEADLINE_LABEL[d]}</option>)}
+              </select>
+              <select value={priority} onChange={(e) => setPriority(e.target.value)} aria-label="приоритет">
+                {PRIORITY_OPTIONS.map((p) => <option key={p} value={p}>{PRIORITY_TEXT[p]}</option>)}
+              </select>
+              <input placeholder="зависимости: коды через запятую" value={deps} onChange={(e) => setDeps(e.target.value)} />
+              <button className="primary">Создать задачу</button>
+            </form>
+          )}
+        </div>
+
+        {selected ? (
+          <TaskEditor
+            key={selected.id}
+            task={selected}
+            canEdit={canEdit}
+            onSave={(body) => void run(() => updateTask(selected.id, body))}
+            onDelete={() => {
+              if (window.confirm(`Удалить задачу ${selected.code}?`)) {
+                void run(() => deleteTask(selected.id), () => setSelectedId(null));
+              }
+            }}
+          />
+        ) : (
+          <div className="card muted">Выберите задачу в таблице.</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TaskEditor({
+  task,
+  canEdit,
+  onSave,
+  onDelete,
+}: {
+  task: TaskRow;
+  canEdit: boolean;
+  onSave: (body: Record<string, unknown>) => void;
+  onDelete: () => void;
+}) {
+  const [title, setTitle] = useState(task.title);
+  const [status, setStatus] = useState<string>(task.status);
+  const [priority, setPriority] = useState<string>(task.priority);
+  const [estimate, setEstimate] = useState(task.estimateHours?.toString() ?? "");
+  const [remaining, setRemaining] = useState(task.remainingHours?.toString() ?? "");
+  const [deadline, setDeadline] = useState(dateOnly(task.deadline));
+  const [deadlineType, setDeadlineType] = useState<string>(task.deadlineType);
+  const [deps, setDeps] = useState(task.dependsOn.join(", "));
+
+  const save = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSave({
+      title,
+      status,
+      priority,
+      estimateHours: estimate === "" ? null : Number(estimate),
+      remainingHours: remaining === "" ? null : Number(remaining),
+      deadline: deadline || null,
+      deadlineType,
+      dependsOn: parseCodes(deps),
+    });
+  };
+
+  return (
+    <div className="card">
+      <h3>{task.code}</h3>
+      <form className="form" onSubmit={save}>
+        <label>Название<input value={title} onChange={(e) => setTitle(e.target.value)} disabled={!canEdit} minLength={2} required /></label>
+        <label>Статус
+          <select value={status} onChange={(e) => setStatus(e.target.value)} disabled={!canEdit}>
+            {TASK_STATUS_OPTIONS.map((s) => <option key={s} value={s}>{STATUS_TEXT[s]}</option>)}
+          </select>
+        </label>
+        <label>Приоритет
+          <select value={priority} onChange={(e) => setPriority(e.target.value)} disabled={!canEdit}>
+            {PRIORITY_OPTIONS.map((p) => <option key={p} value={p}>{PRIORITY_TEXT[p]}</option>)}
+          </select>
+        </label>
+        <label>Оценка, часов<input type="number" min={0} step={0.5} value={estimate} onChange={(e) => setEstimate(e.target.value)} disabled={!canEdit} /></label>
+        <label>Осталось, часов<input type="number" min={0} step={0.5} value={remaining} onChange={(e) => setRemaining(e.target.value)} disabled={!canEdit} /></label>
+        <label>Срок<input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} disabled={!canEdit} /></label>
+        <label>Тип срока
+          <select value={deadlineType} onChange={(e) => setDeadlineType(e.target.value)} disabled={!canEdit}>
+            {DEADLINE_TYPE_OPTIONS.map((d) => <option key={d} value={d}>{DEADLINE_LABEL[d]}</option>)}
+          </select>
+        </label>
+        <label>Зависимости (коды через запятую)<input value={deps} onChange={(e) => setDeps(e.target.value)} disabled={!canEdit} /></label>
+        {canEdit && (
+          <div className="row">
+            <button className="primary">Сохранить</button>
+            <button type="button" className="ghost" onClick={onDelete}>Удалить задачу</button>
+          </div>
+        )}
+      </form>
+    </div>
+  );
+}

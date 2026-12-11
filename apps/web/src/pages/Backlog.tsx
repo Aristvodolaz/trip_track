@@ -1,0 +1,150 @@
+import { useMemo, useState } from "react";
+import type { PlanResult, PlanningInput } from "../types";
+import { DEADLINE_LABEL, PRIORITY_LABEL, fmtDate, fmtDateTime, pct, toCsv } from "../format";
+import { Empty } from "../components/Empty";
+
+type SortKey = "id" | "priority" | "remaining" | "deadline" | "p50" | "prob" | "status";
+const PRIORITY_ORDER: Record<string, number> = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
+
+export function Backlog({ input, result }: { input: PlanningInput; result: PlanResult | null }) {
+  const [q, setQ] = useState("");
+  const [status, setStatus] = useState("");
+  const [priority, setPriority] = useState("");
+  const [sort, setSort] = useState<{ key: SortKey; asc: boolean }>({ key: "priority", asc: true });
+
+  const rows = useMemo(() => {
+    const assign = new Map(result?.assignments.map((a) => [a.task_id, a]) ?? []);
+    const fc = result?.forecast?.tasks ?? {};
+    return input.tasks.map((t) => {
+      const a = assign.get(t.id);
+      const f = fc[t.id];
+      return {
+        id: t.id,
+        title: t.title ?? "",
+        project: t.project ?? "",
+        status: t.status ?? "",
+        priority: t.priority ?? "MEDIUM",
+        estimate: t.estimate_hours ?? null,
+        remaining: t.remaining_hours ?? t.estimate_hours ?? null,
+        assignee: a?.employee_id ?? t.current_assignee ?? "",
+        p50start: f?.p50_start ?? null,
+        p50: f?.p50_finish ?? null,
+        p80: f?.p80_finish ?? null,
+        p90: f?.p90_finish ?? null,
+        deadline: t.deadline ?? null,
+        deadlineType: t.deadline_type ?? "NONE",
+        prob: f?.deadline_probability ?? null,
+        risk: f?.risk ?? "NONE",
+      };
+    });
+  }, [input, result]);
+
+  const filtered = rows
+    .filter((r) => (status ? r.status === status : true))
+    .filter((r) => (priority ? r.priority === priority : true))
+    .filter((r) => (q ? `${r.id} ${r.title} ${r.project}`.toLowerCase().includes(q.toLowerCase()) : true))
+    .sort((a, b) => {
+      const dir = sort.asc ? 1 : -1;
+      const val = (r: typeof a): number | string => {
+        switch (sort.key) {
+          case "id": return r.id;
+          case "priority": return PRIORITY_ORDER[r.priority] ?? 9;
+          case "remaining": return r.remaining ?? 0;
+          case "deadline": return r.deadline ?? "9999";
+          case "p50": return r.p50 ?? "9999";
+          case "prob": return r.prob ?? 2;
+          case "status": return r.status;
+        }
+      };
+      const va = val(a);
+      const vb = val(b);
+      return va < vb ? -dir : va > vb ? dir : 0;
+    });
+
+  const header = (key: SortKey, label: string) => (
+    <th>
+      <button className="link" onClick={() => setSort({ key, asc: sort.key === key ? !sort.asc : true })}>
+        {label}{sort.key === key ? (sort.asc ? " ▲" : " ▼") : ""}
+      </button>
+    </th>
+  );
+
+  if (input.tasks.length === 0) return <Empty title="Бэклог пуст" text="Загрузите задачи или выберите набор данных в боковой панели." />;
+
+  const exportCsv = () => {
+    const csv = toCsv(filtered.map((r) => ({
+      ID: r.id, Название: r.title, Проект: r.project, Приоритет: PRIORITY_LABEL[r.priority] ?? r.priority,
+      Оценка_ч: r.estimate, Осталось_ч: r.remaining, Исполнитель: r.assignee, Прогноз_начала: r.p50start ?? "",
+      P50: r.p50 ?? "", P80: r.p80 ?? "", P90: r.p90 ?? "", Дедлайн: r.deadline ?? "", Вероятность: r.prob ?? "", Риск: r.risk, Статус: r.status,
+    })));
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "backlog.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  return (
+    <div className="stack">
+      <div className="toolbar">
+        <input placeholder="Поиск по ID, названию, проекту" value={q} onChange={(e) => setQ(e.target.value)} />
+        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="">Все статусы</option>
+          {["BACKLOG", "READY", "PLANNED", "IN_PROGRESS", "BLOCKED", "REVIEW", "DONE", "CANCELLED"].map((s) => <option key={s} value={s}>{s}</option>)}
+        </select>
+        <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+          <option value="">Все приоритеты</option>
+          {Object.entries(PRIORITY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <button onClick={exportCsv}>Экспорт CSV</button>
+        <span className="muted small">{filtered.length} из {rows.length}</span>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              {header("id", "ID")}
+              <th>Название</th>
+              <th>Проект</th>
+              {header("priority", "Приоритет")}
+              <th>Оценка, ч</th>
+              {header("remaining", "Осталось, ч")}
+              <th>Исполнитель</th>
+              <th>Прогноз начала</th>
+              {header("p50", "P50")}
+              <th>P80</th>
+              <th>P90</th>
+              {header("deadline", "Дедлайн")}
+              {header("prob", "Вероятность")}
+              <th>Риск</th>
+              {header("status", "Статус")}
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((r) => (
+              <tr key={r.id}>
+                <td>{r.id}</td>
+                <td>{r.title}</td>
+                <td>{r.project}</td>
+                <td>{PRIORITY_LABEL[r.priority] ?? r.priority}</td>
+                <td>{r.estimate ?? <span className="warn-text" title="Оценки нет">нет оценки</span>}</td>
+                <td>{r.remaining ?? "—"}</td>
+                <td>{r.assignee || "—"}</td>
+                <td>{result ? fmtDateTime(r.p50start) : "—"}</td>
+                <td>{result ? fmtDateTime(r.p50) : "—"}</td>
+                <td>{result ? fmtDateTime(r.p80) : "—"}</td>
+                <td>{result ? fmtDateTime(r.p90) : "—"}</td>
+                <td title={DEADLINE_LABEL[r.deadlineType]}>{r.deadline ? fmtDate(r.deadline) : "—"}</td>
+                <td>{pct(r.prob)}</td>
+                <td><span className={`risk risk-${r.risk.toLowerCase()}`}>{r.risk === "NONE" ? "—" : r.risk}</span></td>
+                <td>{r.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {!result && <p className="muted small">Прогнозы и исполнители появятся после расчёта «Распределить задачи».</p>}
+    </div>
+  );
+}

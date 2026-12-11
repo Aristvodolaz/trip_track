@@ -1,0 +1,211 @@
+import { useState } from "react";
+import {
+  addAbsence,
+  addMeeting,
+  deleteAbsence,
+  deleteEmployee,
+  deleteMeeting,
+  updateEmployee,
+  type EmployeeFull,
+} from "../api";
+
+const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+
+// Минуты дня <-> "ЧЧ:ММ". Рабочие минуты должны быть кратны 30 (сетка слотов расчёта).
+const toHM = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+function fromHM(v: string): number | null {
+  const [h, m] = v.split(":").map(Number);
+  if (!Number.isInteger(h) || !Number.isInteger(m)) return null;
+  const total = h * 60 + m;
+  return total % 30 === 0 ? total : null;
+}
+
+const skillsToText = (s: Record<string, number>) => Object.entries(s).map(([k, v]) => `${k}:${v}`).join(", ");
+function textToSkills(text: string): Record<string, number> | string {
+  const out: Record<string, number> = {};
+  for (const part of text.split(",").map((p) => p.trim()).filter(Boolean)) {
+    const idx = part.lastIndexOf(":");
+    const name = part.slice(0, idx).trim();
+    const level = Number(part.slice(idx + 1));
+    if (idx < 1 || !Number.isInteger(level) || level < 1 || level > 5) {
+      return `Навык «${part}»: формат «Название:уровень», уровень от 1 до 5`;
+    }
+    out[name] = level;
+  }
+  return out;
+}
+
+export function EmployeeDetail({
+  employee,
+  canEdit,
+  onChanged,
+  onDeleted,
+}: {
+  employee: EmployeeFull;
+  canEdit: boolean;
+  onChanged: () => void;
+  onDeleted: () => void;
+}) {
+  const [name, setName] = useState(employee.name);
+  const [department, setDepartment] = useState(employee.department);
+  const [role, setRole] = useState(employee.role);
+  const [skills, setSkills] = useState(skillsToText(employee.skills));
+  const [focus, setFocus] = useState(Math.round(employee.focusFactor * 100));
+  const [start, setStart] = useState(toHM(employee.workStartMinute));
+  const [end, setEnd] = useState(toHM(employee.workEndMinute));
+  const [offset, setOffset] = useState(employee.utcOffsetMinutes / 60);
+  const [maxWip, setMaxWip] = useState(employee.maxWip);
+  const [workDays, setWorkDays] = useState<number[]>(employee.workingWeekdays);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  const [absStart, setAbsStart] = useState("");
+  const [absEnd, setAbsEnd] = useState("");
+  const [absReason, setAbsReason] = useState("");
+  const [mWeekdays, setMWeekdays] = useState<number[]>([0]);
+  const [mStart, setMStart] = useState("10:00");
+  const [mDuration, setMDuration] = useState(30);
+
+  const run = async (fn: () => Promise<unknown>, after?: () => void) => {
+    setError(null);
+    setSaved(false);
+    try {
+      await fn();
+      after?.();
+      onChanged();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  };
+
+  const save = (e: React.FormEvent) => {
+    e.preventDefault();
+    const s = fromHM(start);
+    const en = fromHM(end);
+    if (s === null || en === null) return setError("Время работы — кратно 30 минутам (например, 09:00, 09:30)");
+    if (en <= s) return setError("Конец рабочего дня должен быть позже начала");
+    const parsed = textToSkills(skills);
+    if (typeof parsed === "string") return setError(parsed);
+    void run(
+      () =>
+        updateEmployee(employee.id, {
+          name,
+          department,
+          role,
+          skills: parsed,
+          focusFactor: focus / 100,
+          workStartMinute: s,
+          workEndMinute: en,
+          workingWeekdays: workDays,
+          utcOffsetMinutes: Math.round(offset * 60),
+          maxWip,
+        }),
+      () => setSaved(true),
+    );
+  };
+
+  const toggle = (list: number[], d: number) => (list.includes(d) ? list.filter((x) => x !== d) : [...list, d].sort());
+
+  return (
+    <div className="card">
+      <h3>{employee.name} <span className="muted small">· {employee.code}</span></h3>
+      {error && <div className="banner error" role="alert">{error}</div>}
+      {saved && <div className="banner">Сохранено</div>}
+
+      <form className="form" onSubmit={save}>
+        <label>Имя<input value={name} onChange={(e) => setName(e.target.value)} disabled={!canEdit} minLength={2} required /></label>
+        <label>Отдел<input value={department} onChange={(e) => setDepartment(e.target.value)} disabled={!canEdit} /></label>
+        <label>Роль<input value={role} onChange={(e) => setRole(e.target.value)} disabled={!canEdit} /></label>
+        <label>Навыки (название:уровень через запятую)
+          <input value={skills} onChange={(e) => setSkills(e.target.value)} disabled={!canEdit} placeholder="SQL:4, BPMN:3" />
+        </label>
+        <label>Фокус-фактор, %
+          <input type="number" min={10} max={100} value={focus} onChange={(e) => setFocus(Number(e.target.value))} disabled={!canEdit} />
+        </label>
+        <label>Макс. задач в работе (WIP)
+          <input type="number" min={1} max={20} value={maxWip} onChange={(e) => setMaxWip(Number(e.target.value))} disabled={!canEdit} />
+        </label>
+        <label>Начало рабочего дня
+          <input type="time" step={1800} value={start} onChange={(e) => setStart(e.target.value)} disabled={!canEdit} />
+        </label>
+        <label>Конец рабочего дня
+          <input type="time" step={1800} value={end} onChange={(e) => setEnd(e.target.value)} disabled={!canEdit} />
+        </label>
+        <label>Смещение от часового пояса организации, ч
+          <input type="number" min={-12} max={14} step={0.5} value={offset} onChange={(e) => setOffset(Number(e.target.value))} disabled={!canEdit} />
+        </label>
+        <fieldset>
+          <legend>Рабочие дни</legend>
+          {WEEKDAYS.map((w, i) => (
+            <label key={w} className="check">
+              <input type="checkbox" checked={workDays.includes(i)} onChange={() => setWorkDays(toggle(workDays, i))} disabled={!canEdit} /> {w}
+            </label>
+          ))}
+        </fieldset>
+        {canEdit && (
+          <div className="row">
+            <button className="primary">Сохранить</button>
+            <button type="button" className="ghost" onClick={() => {
+              if (window.confirm(`Удалить сотрудника ${employee.name}? Отсутствия и встречи тоже удалятся.`)) {
+                void run(() => deleteEmployee(employee.id), onDeleted);
+              }
+            }}>Удалить сотрудника</button>
+          </div>
+        )}
+      </form>
+
+      <h4>Отсутствия</h4>
+      {employee.absences.length === 0 && <p className="muted small">Нет отсутствий.</p>}
+      <ul className="plain">
+        {employee.absences.map((a) => (
+          <li key={a.id}>
+            {a.start.slice(0, 10)} — {a.end.slice(0, 10)} {a.reason && `· ${a.reason}`}
+            {canEdit && <button className="ghost small" onClick={() => void run(() => deleteAbsence(employee.id, a.id))}>удалить</button>}
+          </li>
+        ))}
+      </ul>
+      {canEdit && (
+        <form className="row" onSubmit={(e) => {
+          e.preventDefault();
+          void run(() => addAbsence(employee.id, absStart, absEnd, absReason), () => {
+            setAbsStart(""); setAbsEnd(""); setAbsReason("");
+          });
+        }}>
+          <input type="date" value={absStart} onChange={(e) => setAbsStart(e.target.value)} required aria-label="начало отсутствия" />
+          <input type="date" value={absEnd} onChange={(e) => setAbsEnd(e.target.value)} required aria-label="конец отсутствия" />
+          <input placeholder="причина" value={absReason} onChange={(e) => setAbsReason(e.target.value)} />
+          <button className="primary">Добавить отсутствие</button>
+        </form>
+      )}
+
+      <h4>Регулярные встречи</h4>
+      {employee.meetings.length === 0 && <p className="muted small">Нет встреч.</p>}
+      <ul className="plain">
+        {employee.meetings.map((m) => (
+          <li key={m.id}>
+            {m.weekdays.map((d) => WEEKDAYS[d]).join(", ")} · {toHM(m.startMinute)} · {m.durationMinutes} мин
+            {canEdit && <button className="ghost small" onClick={() => void run(() => deleteMeeting(employee.id, m.id))}>удалить</button>}
+          </li>
+        ))}
+      </ul>
+      {canEdit && (
+        <form className="row" onSubmit={(e) => {
+          e.preventDefault();
+          const s = fromHM(mStart);
+          if (s === null) return setError("Начало встречи — кратно 30 минутам");
+          if (mWeekdays.length === 0) return setError("Выберите хотя бы один день");
+          void run(() => addMeeting(employee.id, mWeekdays, s, mDuration));
+        }}>
+          {WEEKDAYS.map((w, i) => (
+            <label key={w} className="check">
+              <input type="checkbox" checked={mWeekdays.includes(i)} onChange={() => setMWeekdays(toggle(mWeekdays, i))} /> {w}
+            </label>
+          ))}
+          <input type="time" step={1800} value={mStart} onChange={(e) => setMStart(e.target.value)} aria-label="начало встречи" />
+          <input type="number" min={30} max={480} step={30} value={mDuration} onChange={(e) => setMDuration(Number(e.target.value))} aria-label="длительность, мин" />
+          <button className="primary">Добавить встречу</button>
+        </form>
+      )}
+    </div>
+  );
+}

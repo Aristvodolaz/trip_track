@@ -1,0 +1,148 @@
+// Схема ResourceFlow AI (SQL Server). Все данные принадлежат организации (orgId): каждый запрос фильтруется по ней.
+// Ограничения SQL Server, которые учтены здесь:
+// - нет enum и типа Json: роли и статусы хранятся строкой (значения проверяются в коде), JSON — текстом NVARCHAR(MAX);
+// - нет строковых списков: списки дней и зависимостей хранятся JSON-текстом;
+// - ключи индексов не длиннее 900 байт: идентификаторы и уникальные поля ограничены по длине.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlserver"
+}
+
+model Organization {
+  id          String       @id @default(uuid()) @db.NVarChar(64)
+  name        String       @db.NVarChar(200)
+  synthetic   Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  users       User[]
+  invitations Invitation[]
+  employees   Employee[]
+  tasks       Task[]
+  plans       Plan[]
+  auditLogs   AuditLog[]
+}
+
+model User {
+  id           String       @id @default(uuid()) @db.NVarChar(64)
+  orgId        String       @db.NVarChar(64)
+  email        String       @unique @db.NVarChar(320)
+  name         String       @db.NVarChar(200)
+  passwordHash String       @db.NVarChar(300)
+  role         String       @db.NVarChar(20) // ADMIN | PLANNER | VIEWER
+  failedLogins Int          @default(0)
+  lockedUntil  DateTime?
+  createdAt    DateTime     @default(now())
+  org          Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  plans        Plan[]       @relation("PlanCreator")
+}
+
+model Invitation {
+  id         String       @id @default(uuid()) @db.NVarChar(64)
+  orgId      String       @db.NVarChar(64)
+  email      String       @db.NVarChar(320)
+  role       String       @db.NVarChar(20)
+  tokenHash  String       @unique @db.NVarChar(64)
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime     @default(now())
+  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+}
+
+model Employee {
+  id                String       @id @default(uuid()) @db.NVarChar(64)
+  orgId             String       @db.NVarChar(64)
+  code              String       @db.NVarChar(64) // внешний код сотрудника, уникален в организации
+  name              String       @db.NVarChar(200)
+  department        String       @default("") @db.NVarChar(200)
+  role              String       @default("") @db.NVarChar(200)
+  skills            String       @default("{}") @db.NVarChar(Max) // JSON: навык -> уровень 1..5
+  focusFactor       Float        @default(0.8)
+  workStartMinute   Int          @default(540)
+  workEndMinute     Int          @default(1080)
+  workingWeekdays   String       @default("[0,1,2,3,4]") @db.NVarChar(Max) // JSON: дни 0..6
+  utcOffsetMinutes  Int          @default(0)
+  maxWip            Int          @default(3)
+  availableForTasks Boolean      @default(true)
+  createdAt         DateTime     @default(now())
+  org               Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  absences          Absence[]
+  meetings          Meeting[]
+
+  @@unique([orgId, code])
+}
+
+model Absence {
+  id         String   @id @default(uuid()) @db.NVarChar(64)
+  employeeId String   @db.NVarChar(64)
+  start      DateTime @db.Date
+  end        DateTime @db.Date // включительно
+  reason     String   @default("") @db.NVarChar(500)
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+model Meeting {
+  id              String   @id @default(uuid()) @db.NVarChar(64)
+  employeeId      String   @db.NVarChar(64)
+  weekdays        String   @db.NVarChar(Max) // JSON: дни 0..6
+  startMinute     Int
+  durationMinutes Int
+  employee        Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+model Task {
+  id             String       @id @default(uuid()) @db.NVarChar(64)
+  orgId          String       @db.NVarChar(64)
+  code           String       @db.NVarChar(64) // например TASK-001, уникален в организации
+  title          String       @db.NVarChar(300)
+  project        String       @default("DEFAULT") @db.NVarChar(100)
+  taskType       String       @default("GENERAL") @db.NVarChar(50)
+  status         String       @default("BACKLOG") @db.NVarChar(30)
+  priority       String       @default("MEDIUM") @db.NVarChar(30)
+  businessValue  Int          @default(5)
+  complexity     Int          @default(3)
+  estimateHours  Float?
+  remainingHours Float?
+  requiredSkills String       @default("{}") @db.NVarChar(Max)
+  dependsOn      String       @default("[]") @db.NVarChar(Max) // JSON: коды задач из того же бэклога
+  deadline       DateTime?    @db.Date
+  deadlineType   String       @default("NONE") @db.NVarChar(30)
+  earliestStart  DateTime?    @db.Date
+  createdAt      DateTime     @default(now())
+  org            Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@unique([orgId, code])
+}
+
+model Plan {
+  id          String       @id @default(uuid()) @db.NVarChar(64)
+  orgId       String       @db.NVarChar(64)
+  createdById String       @db.NVarChar(64)
+  status      String       @default("QUEUED") @db.NVarChar(20) // QUEUED | RUNNING | DONE | FAILED
+  inputJson   String       @db.NVarChar(Max) // вход расчёта (контракт PlanningInput), JSON
+  resultJson  String?      @db.NVarChar(Max) // ответ расчётного ядра, JSON
+  error       String?      @db.NVarChar(Max)
+  createdAt   DateTime     @default(now())
+  finishedAt  DateTime?
+  org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  // NoAction разрывает второй путь каскада Organization -> User -> Plan (SQL Server не допускает нескольких путей).
+  createdBy   User         @relation("PlanCreator", fields: [createdById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+// Журнал действий: кто, что и когда менял. Пишется сервисами; изменять или удалять записи через API нельзя.
+model AuditLog {
+  id        String       @id @default(uuid()) @db.NVarChar(64)
+  orgId     String       @db.NVarChar(64)
+  actorId   String?      @db.NVarChar(64) // null для системных событий
+  action    String       @db.NVarChar(100) // например employee.create, plan.done
+  entity    String       @db.NVarChar(50) // employee, task, invitation, plan, user
+  entityId  String?      @db.NVarChar(64)
+  details   String?      @db.NVarChar(Max) // JSON
+  createdAt DateTime     @default(now())
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, createdAt])
+}

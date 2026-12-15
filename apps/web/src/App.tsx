@@ -127,7 +127,7 @@ export default function App() {
           {GROUPS.map((g) => (
             <div key={g} className="nav-group">
               <div className="nav-group-title">{g}</div>
-              {PAGES.filter((p) => p.group === g).map((p) => (
+              {PAGES.filter((p) => p.group === g && !(p.id === "history" && me.role === "PLANNER")).map((p) => (
                 <button key={p.id} className={page === p.id ? "nav active" : "nav"} aria-current={page === p.id ? "page" : undefined} onClick={() => setPage(p.id)}>
                   {p.label}
                 </button>

@@ -1,4 +1,5 @@
 import type { PlanningInput } from "../types";
+import { HelpTip } from "../components/HelpTip";
 
 const STRATEGIES: [string, string][] = [
   ["BALANCED", "Сбалансированная"],
@@ -16,7 +17,7 @@ export function Settings({ input, onChange }: { input: PlanningInput; onChange: 
   return (
     <div className="stack">
       <div className="card form">
-        <h3>Стратегия оптимизации</h3>
+        <h3>Стратегия оптимизации <HelpTip text="Стратегия задаёт, что расчёт считает важнее. Если не уверены, оставьте значение по умолчанию." /></h3>
         <label>Стратегия
           <select value={s.strategy} onChange={(e) => set({ strategy: e.target.value })}>
             {STRATEGIES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -34,7 +35,7 @@ export function Settings({ input, onChange }: { input: PlanningInput; onChange: 
         </label>
       </div>
       <div className="card form">
-        <h3>Горизонт и расчёт</h3>
+        <h3>Горизонт и расчёт <HelpTip text="Горизонт — на сколько календарных дней вперёд строится план. Лимит времени — сколько секунд решатель ищет лучший вариант." /></h3>
         <label>Начало горизонта
           <input type="date" value={s.horizon_start} onChange={(e) => set({ horizon_start: e.target.value })} />
         </label>

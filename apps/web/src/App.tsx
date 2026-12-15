@@ -12,6 +12,7 @@ import { Tasks } from "./pages/Tasks";
 import { History } from "./pages/History";
 import type { PlanResult, PlanningInput } from "./types";
 import { STATUS_LABEL } from "./format";
+import { HelpTip } from "./components/HelpTip";
 
 type Page = "dashboard" | "backlog" | "tasks" | "history" | "plan" | "forecast" | "capacity" | "settings" | "team";
 
@@ -101,7 +102,7 @@ export default function App() {
         <div className="brand">ResourceFlow AI</div>
         <nav>
           {PAGES.map((p) => (
-            <button key={p.id} className={page === p.id ? "nav active" : "nav"} onClick={() => setPage(p.id)}>
+            <button key={p.id} className={page === p.id ? "nav active" : "nav"} aria-current={page === p.id ? "page" : undefined} onClick={() => setPage(p.id)}>
               {p.label}
             </button>
           ))}
@@ -128,9 +129,12 @@ export default function App() {
             )}
           </div>
           {me.role !== "VIEWER" && (
-            <button className="primary" onClick={distribute} disabled={!input || running}>
-              {running ? `Расчёт: ${stage}…` : "Распределить задачи"}
-            </button>
+            <div className="toolbar">
+              <button className="primary" onClick={distribute} disabled={!input || running}>
+                {running ? `Расчёт: ${stage}…` : "Распределить задачи"}
+              </button>
+              <HelpTip text="Расчёт учитывает задачи, команду и настройки. Результат откроется на странице «План ресурсов»." />
+            </div>
           )}
         </header>
 

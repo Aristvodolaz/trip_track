@@ -14,10 +14,13 @@ WEB="$ROOT/apps/web"
 CORE_PORT=8001
 API_PORT=3055
 WEB_PORT="${WEB_PORT:-3056}"
+WEB_HOST="${WEB_HOST:-127.0.0.1}" # 0.0.0.0 — открыть интерфейс для локальной сети сервера
 
 stop_owned() {
   if [ ! -f "$PID_FILE" ]; then echo "Нет запущенных процессов от этого скрипта."; return; fi
-  while read -r name pid; do
+  while IFS= read -r line; do
+    pid="${line##* }"   # PID — последнее слово строки, имя может содержать пробелы
+    name="${line% *}"
     if kill -0 "$pid" 2>/dev/null; then
       kill "$pid" && echo "Остановлен: $name (PID $pid)"
     else
@@ -67,7 +70,7 @@ mkdir -p "$LOGS"
 # 3. Интерфейс (режим разработки Vite, как в start-resourceflow.ps1)
 (
   cd "$WEB"
-  API_PORT="$API_PORT" nohup node node_modules/vite/bin/vite.js --host 127.0.0.1 --port "$WEB_PORT" --strictPort > "$LOGS/web.log" 2> "$LOGS/web.err.log" &
+  API_PORT="$API_PORT" nohup node node_modules/vite/bin/vite.js --host "$WEB_HOST" --port "$WEB_PORT" --strictPort > "$LOGS/web.log" 2> "$LOGS/web.err.log" &
   echo "интерфейс $!" >> "$PID_FILE"
 )
 
@@ -77,6 +80,6 @@ wait_ok "API" "http://127.0.0.1:$API_PORT/api/health" || true
 wait_ok "интерфейс" "http://127.0.0.1:$WEB_PORT/" || true
 
 echo ""
-echo "Интерфейс: http://<адрес сервера>:$WEB_PORT (сейчас слушает 127.0.0.1)"
+echo "Интерфейс: http://<адрес сервера>:$WEB_PORT (слушает $WEB_HOST)"
 echo "API:       http://127.0.0.1:$API_PORT/api/docs"
 echo "Остановка: ./start-resourceflow.sh stop"

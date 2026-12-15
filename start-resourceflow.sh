@@ -51,18 +51,25 @@ mkdir -p "$LOGS"
 : > "$PID_FILE"
 
 # 1. Расчётное ядро
-(cd "$ROOT/services/optimization" && nohup "$PY" -m uvicorn app.main:app --host 127.0.0.1 --port "$CORE_PORT" \
-  > "$LOGS/core.log" 2> "$LOGS/core.err.log" &)
-echo "ядро Python $!" >> "$PID_FILE"
+(
+  cd "$ROOT/services/optimization"
+  nohup "$PY" -m uvicorn app.main:app --host 127.0.0.1 --port "$CORE_PORT" > "$LOGS/core.log" 2> "$LOGS/core.err.log" &
+  echo "ядро Python $!" >> "$PID_FILE"
+)
 
 # 2. API (PORT задаёт порт; .env читается самим приложением)
-(cd "$API" && PORT="$API_PORT" nohup node dist/main.js > "$LOGS/api.log" 2> "$LOGS/api.err.log" &)
-echo "API $!" >> "$PID_FILE"
+(
+  cd "$API"
+  PORT="$API_PORT" nohup node dist/main.js > "$LOGS/api.log" 2> "$LOGS/api.err.log" &
+  echo "API $!" >> "$PID_FILE"
+)
 
 # 3. Интерфейс (режим разработки Vite, как в start-resourceflow.ps1)
-(cd "$WEB" && API_PORT="$API_PORT" nohup node node_modules/vite/bin/vite.js --host 127.0.0.1 --port "$WEB_PORT" --strictPort \
-  > "$LOGS/web.log" 2> "$LOGS/web.err.log" &)
-echo "интерфейс $!" >> "$PID_FILE"
+(
+  cd "$WEB"
+  API_PORT="$API_PORT" nohup node node_modules/vite/bin/vite.js --host 127.0.0.1 --port "$WEB_PORT" --strictPort > "$LOGS/web.log" 2> "$LOGS/web.err.log" &
+  echo "интерфейс $!" >> "$PID_FILE"
+)
 
 # 4. Ожидание готовности
 wait_ok "ядро" "http://127.0.0.1:$CORE_PORT/api/health" || true

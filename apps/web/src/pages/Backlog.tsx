@@ -31,7 +31,8 @@ export function Backlog({ input, result }: { input: PlanningInput; result: PlanR
         priority: t.priority ?? "MEDIUM",
         estimate: t.estimate_hours ?? null,
         remaining: t.remaining_hours ?? t.estimate_hours ?? null,
-        assignee: a?.employee_id ?? t.current_assignee ?? "",
+        assignee: a?.employee_id ?? t.pinned_employee ?? t.current_assignee ?? "",
+        pinned: !a && !!t.pinned_employee,
         p50start: f?.p50_start ?? null,
         p50: f?.p50_finish ?? null,
         p80: f?.p80_finish ?? null,
@@ -168,7 +169,7 @@ export function Backlog({ input, result }: { input: PlanningInput; result: PlanR
                 <td>{PRIORITY_LABEL[r.priority] ?? r.priority}</td>
                 <td>{r.estimate ?? <span className="warn-text" title="Оценки нет">нет оценки</span>}</td>
                 <td>{r.remaining ?? "—"}</td>
-                <td>{r.assignee || "—"}</td>
+                <td>{r.pinned ? <span className="muted" title="Закреплена вручную, план ещё не пересчитан">{r.assignee} · закреплена</span> : (r.assignee || "—")}</td>
                 <td>{result ? fmtDateTime(r.p50start) : "—"}</td>
                 <td>{result ? fmtDateTime(r.p50) : "—"}</td>
                 <td>{result ? fmtDateTime(r.p80) : "—"}</td>

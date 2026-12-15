@@ -40,6 +40,7 @@ export interface TaskInput {
   deadline_type?: string;
   depends_on?: string[];
   current_assignee?: string | null;
+  pinned_employee?: string | null; // закреплена за сотрудником (код): расчёт ставит только ему
   required_skills?: Record<string, number>;
   [key: string]: unknown;
 }

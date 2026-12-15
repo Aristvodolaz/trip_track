@@ -29,6 +29,13 @@ const PAGES: { id: Page; label: string; group: string; hint: string }[] = [
 ];
 const GROUPS = ["Планирование", "Анализ", "Администрирование"];
 
+// Что видит каждая роль в меню. Серверные права не меняются: это только навигация.
+const HIDDEN_FOR: Record<string, Page[]> = {
+  PLANNER: ["history"],
+  VIEWER: ["plan", "forecast", "capacity", "history", "settings"],
+};
+const pageVisible = (id: Page, role: string) => !(HIDDEN_FOR[role] ?? []).includes(id);
+
 export default function App() {
   const [me, setMe] = useState<Me | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
@@ -127,7 +134,7 @@ export default function App() {
           {GROUPS.map((g) => (
             <div key={g} className="nav-group">
               <div className="nav-group-title">{g}</div>
-              {PAGES.filter((p) => p.group === g && !(p.id === "history" && me.role === "PLANNER")).map((p) => (
+              {PAGES.filter((p) => p.group === g && pageVisible(p.id, me.role)).map((p) => (
                 <button key={p.id} className={page === p.id ? "nav active" : "nav"} aria-current={page === p.id ? "page" : undefined} onClick={() => setPage(p.id)}>
                   {p.label}
                 </button>

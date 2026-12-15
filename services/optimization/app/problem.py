@@ -226,8 +226,11 @@ def prepare(inp: PlanningInput) -> Problem:
         earliest[tid] = e0
         cands: list[str] = []
         missing_skill_all = True
+        pinned = t.pinned_employee
         for eid in emp_ids:
             emp = employees[eid]
+            if pinned is not None and eid != pinned:
+                continue
             if s.mode == PlanningMode.SPECIALIZED:
                 if any(emp.skills.get(sk, 0) < lvl for sk, lvl in t.required_skills.items()):
                     continue
@@ -239,7 +242,9 @@ def prepare(inp: PlanningInput) -> Problem:
             cands.append(eid)
         eligible[tid] = cands
         if not cands:
-            if s.mode == PlanningMode.SPECIALIZED and missing_skill_all:
+            if pinned is not None:
+                code, msg = "PINNED_UNAVAILABLE", "Закреплённый сотрудник недоступен в горизонте или не подходит по компетенциям"
+            elif s.mode == PlanningMode.SPECIALIZED and missing_skill_all:
                 code, msg = "NO_SKILLED_EMPLOYEE", "Нет сотрудников с требуемыми компетенциями"
             else:
                 code, msg = "NO_CAPACITY", "Нет сотрудника с достаточной свободной мощностью в горизонте"

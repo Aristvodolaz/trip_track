@@ -159,6 +159,7 @@ class Task(Base):
     earliest_start: date | None = None
     created_at: date | None = None
     current_assignee: str | None = None
+    pinned_employee: str | None = None  # задача закреплена за этим сотрудником (код); расчёт ставит её только ему
     fixed: FixedAssignment | None = None  # manually locked assignment
     planned: FixedAssignment | None = None  # previously published assignment (freeze applies)
 

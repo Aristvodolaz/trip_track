@@ -215,3 +215,16 @@ def test_dependency_chain_makes_hard_deadline_unreachable_and_is_reported():
     unreachable = next(c for c in r["conflicts"] if c["code"] == "HARD_DEADLINE_UNREACHABLE")
     assert unreachable["task_id"] == "A"
     assert unreachable["deadline"].startswith("2026-12-16T23:30")
+
+
+def test_pinned_task_goes_only_to_its_employee():  # manual claim by an employee
+    # E2 has no capacity constraint difference; the task must still land on E2 even though E1 is free.
+    r = optimize(inp(emps(2), [task("T1", 4, pinned_employee="E2")]))
+    assert_valid(r)
+    assert [a["employee_id"] for a in r["assignments"]] == ["E2"]
+
+
+def test_pinned_task_without_available_employee_is_a_conflict():
+    r = optimize(inp(emps(2), [task("T1", 4, pinned_employee="NOBODY")]))
+    assert any(c["code"] == "PINNED_UNAVAILABLE" for c in r["conflicts"])
+    assert r["assignments"] == []

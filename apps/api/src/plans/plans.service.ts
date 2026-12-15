@@ -28,6 +28,17 @@ export class PlansService implements OnModuleInit {
     });
   }
 
+  async latestAssignments(actor: AuthUser) {
+    const plan = await this.prisma.plan.findFirst({
+      where: { orgId: actor.orgId, status: 'DONE' },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true, createdAt: true, resultJson: true },
+    });
+    if (!plan) return { planId: null, createdAt: null, assignments: [] };
+    const result = fromJson<{ assignments?: unknown[] }>(plan.resultJson, {});
+    return { planId: plan.id, createdAt: plan.createdAt, assignments: result.assignments ?? [] };
+  }
+
   async get(actor: AuthUser, id: string) {
     const plan = await this.prisma.plan.findFirst({ where: { id, orgId: actor.orgId } });
     if (!plan) throw new NotFoundException('План не найден');

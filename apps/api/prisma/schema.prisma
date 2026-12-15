@@ -113,10 +113,12 @@ model Task {
   deadline       DateTime?    @db.Date
   deadlineType   String       @default("NONE") @db.NVarChar(30)
   earliestStart  DateTime?    @db.Date
+  assigneeId     String?      @db.NVarChar(64) // закреплённый сотрудник (Employee.id); расчёт ставит задачу только ему
   createdAt      DateTime     @default(now())
   org            Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
 
   @@unique([orgId, code])
+  @@index([assigneeId])
 }
 
 model Plan {

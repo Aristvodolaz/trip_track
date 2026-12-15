@@ -196,6 +196,7 @@ export interface TaskRow {
   dependsOn: string[];
   deadline: string | null;
   deadlineType: (typeof DEADLINE_TYPE_OPTIONS)[number];
+  assigneeId: string | null;
 }
 
 export interface TaskInputBody {
@@ -212,6 +213,19 @@ export interface TaskInputBody {
 }
 
 export const listTasks = () => request<TaskRow[]>("/tasks");
+export const claimTask = (id: string) => request<TaskRow>(`/tasks/${id}/claim`, { method: "POST" });
+export const releaseTask = (id: string) => request<TaskRow>(`/tasks/${id}/release`, { method: "POST" });
+
+export interface AssignmentRow {
+  task_id: string;
+  title: string;
+  employee_id: string;
+  start: string;
+  finish: string;
+  hours: number;
+}
+export const listAssignments = () =>
+  request<{ planId: string | null; createdAt: string | null; assignments: AssignmentRow[] }>("/plans/assignments");
 export const createTask = (body: TaskInputBody & { code: string; title: string }) => post<TaskRow>("/tasks", body);
 export const updateTask = (id: string, body: TaskInputBody) =>
   request<TaskRow>(`/tasks/${id}`, { method: "PATCH", body: JSON.stringify(body) });

@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { AuthUser } from '../auth/auth.guards.js';
 import { CreateTaskDto, UpdateTaskDto } from './tasks.dto.js';
@@ -100,5 +100,32 @@ export class TasksService {
     await this.prisma.task.delete({ where: { id } });
     await this.audit.record({ orgId: actor.orgId, actorId: actor.id, action: 'task.delete', entity: 'task', entityId: id });
     return { deleted: true };
+  }
+
+  // Наблюдатель закрепляет за собой задачу: её не переназначит расчёт. Только своя карточка.
+  async claim(actor: AuthUser, id: string) {
+    const own = await this.ownEmployeeId(actor);
+    const task = await this.get(actor, id);
+    if (task.assigneeId && task.assigneeId !== own) throw new ConflictException('Задача уже закреплена за другим сотрудником');
+    const updated = await this.prisma.task.update({ where: { id }, data: { assigneeId: own } });
+    await this.audit.record({ orgId: actor.orgId, actorId: actor.id, action: 'task.claim', entity: 'task', entityId: id });
+    return decodeTask(updated);
+  }
+
+  // Снять закрепление: наблюдатель — только со своей задачи; планировщик и администратор — с любой.
+  async release(actor: AuthUser, id: string) {
+    const task = await this.get(actor, id);
+    if (actor.role === 'VIEWER' && task.assigneeId !== (await this.ownEmployeeId(actor))) {
+      throw new ForbiddenException('Снять можно только задачу, закреплённую за вами');
+    }
+    const updated = await this.prisma.task.update({ where: { id }, data: { assigneeId: null } });
+    await this.audit.record({ orgId: actor.orgId, actorId: actor.id, action: 'task.release', entity: 'task', entityId: id });
+    return decodeTask(updated);
+  }
+
+  private async ownEmployeeId(actor: AuthUser): Promise<string> {
+    const e = await this.prisma.employee.findFirst({ where: { orgId: actor.orgId, userId: actor.id }, select: { id: true } });
+    if (!e) throw new ForbiddenException('У вас нет карточки сотрудника');
+    return e.id;
   }
 }

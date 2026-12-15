@@ -11,6 +11,7 @@ describe('buildPlanningInput', () => {
         synthetic: true,
         employees: [
           {
+            id: 'emp-an-01',
             code: 'AN-01',
             name: 'Аналитик',
             department: '',
@@ -30,6 +31,7 @@ describe('buildPlanningInput', () => {
         tasks: [
           {
             code: 'TASK-001',
+            assigneeId: 'emp-an-01',
             title: 'Задача',
             project: 'P',
             taskType: 'GENERAL',
@@ -64,6 +66,7 @@ describe('buildPlanningInput', () => {
       deadline_type: 'HARD',
       earliest_start: null,
       estimate_hours: 8,
+      pinned_employee: 'AN-01',
     });
     expect(input.settings).toMatchObject({ horizon_start: '2026-12-14', horizon_days: 28, hard_deadlines: true });
   });

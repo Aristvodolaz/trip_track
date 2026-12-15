@@ -5,6 +5,7 @@ import type { PlanSettingsDto } from './plans.dto.js';
 export interface OrgSnapshot {
   synthetic: boolean;
   employees: Array<{
+    id: string;
     code: string;
     name: string;
     department: string;
@@ -36,12 +37,15 @@ export interface OrgSnapshot {
     deadline: Date | null;
     deadlineType: string;
     earliestStart: Date | null;
+    assigneeId: string | null;
   }>;
 }
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
 
 export function buildPlanningInput(org: OrgSnapshot, s: PlanSettingsDto) {
+  // Закреплённая задача идёт только к своему сотруднику: в расчёте он передаётся кодом.
+  const codeById = new Map(org.employees.map((e) => [e.id, e.code]));
   return {
     settings: {
       strategy: s.strategy,
@@ -92,6 +96,7 @@ export function buildPlanningInput(org: OrgSnapshot, s: PlanSettingsDto) {
       deadline: t.deadline ? day(t.deadline) : null,
       deadline_type: t.deadlineType,
       earliest_start: t.earliestStart ? day(t.earliestStart) : null,
+      pinned_employee: t.assigneeId ? codeById.get(t.assigneeId) ?? null : null,
     })),
     history: [],
     synthetic: org.synthetic,

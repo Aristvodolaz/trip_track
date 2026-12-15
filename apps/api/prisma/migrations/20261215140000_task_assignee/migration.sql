@@ -1,0 +1,15 @@
+BEGIN TRY
+BEGIN TRAN;
+-- AlterTable
+ALTER TABLE [dbo].[Task] ADD [assigneeId] NVARCHAR(64);
+-- CreateIndex
+CREATE NONCLUSTERED INDEX [Task_assigneeId_idx] ON [dbo].[Task]([assigneeId]);
+COMMIT TRAN;
+END TRY
+BEGIN CATCH
+IF @@TRANCOUNT > 0
+BEGIN
+    ROLLBACK TRAN;
+END;
+THROW
+END CATCH

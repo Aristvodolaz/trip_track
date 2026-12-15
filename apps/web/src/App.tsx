@@ -177,7 +177,7 @@ export default function App() {
         )}
 
         {page === "team" && <section className="content"><Team me={me} /></section>}
-        {page === "tasks" && <section className="content"><Tasks canEdit={me.role !== "VIEWER"} /></section>}
+        {page === "tasks" && <section className="content"><Tasks canEdit={me.role !== "VIEWER"} isViewer={me.role === "VIEWER"} /></section>}
         {page === "history" && (
           <section className="content">
             <History isAdmin={me.role === "ADMIN"} onOpen={(r) => { setResult(r); setPage("plan"); }} />

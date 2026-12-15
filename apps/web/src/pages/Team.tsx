@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { createEmployee, invite, listEmployeesFull, listUsers, type EmployeeFull, type Me } from "../api";
+import { createEmployee, invite, listAssignments, listEmployeesFull, listUsers, type AssignmentRow, type EmployeeFull, type Me } from "../api";
+import { fmtDateTime } from "../format";
 import { EmployeeDetail } from "../components/EmployeeDetail";
 import { HelpTip } from "../components/HelpTip";
 
@@ -153,6 +154,56 @@ export function Team({ me }: { me: Me }) {
           <div className="card muted">Выберите сотрудника слева. Здесь настраиваются его рабочее время, навыки, отсутствия и регулярные встречи.</div>
         )}
       </div>
+      <BusyCard />
+    </div>
+  );
+}
+
+// Занятость всех сотрудников по назначениям последнего готового плана.
+function BusyCard() {
+  const [rows, setRows] = useState<AssignmentRow[] | null>(null);
+  const [planAt, setPlanAt] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    listAssignments()
+      .then((r) => {
+        setRows(r.assignments);
+        setPlanAt(r.createdAt);
+      })
+      .catch((e: Error) => setError(e.message));
+  }, []);
+  const byEmployee = new Map<string, AssignmentRow[]>();
+  for (const r of rows ?? []) byEmployee.set(r.employee_id, [...(byEmployee.get(r.employee_id) ?? []), r]);
+  return (
+    <div className="card">
+      <h3>Занятость команды</h3>
+      <p className="section-note">Назначения последнего готового плана. Закреплённые задачи остаются за своими исполнителями при следующем расчёте.</p>
+      {error && <div className="banner error" role="alert">{error}</div>}
+      {rows === null && !error && <p className="muted small">Загрузка…</p>}
+      {rows !== null && rows.length === 0 && <p className="muted small">Плана ещё нет. Запустите расчёт, и здесь появится занятость.</p>}
+      {rows !== null && rows.length > 0 && (
+        <>
+          <p className="muted small">План от {fmtDateTime(planAt)}</p>
+          <table>
+            <thead>
+              <tr><th scope="col">Сотрудник</th><th scope="col">Задача</th><th scope="col">Начало</th><th scope="col">Конец</th><th scope="col">Часов</th></tr>
+            </thead>
+            <tbody>
+              {[...byEmployee.entries()].flatMap(([emp, list]) =>
+                list.map((r, k) => (
+                  <tr key={r.task_id + r.start}>
+                    <td>{k === 0 ? emp : ""}</td>
+                    <td>{r.task_id} {r.title}</td>
+                    <td>{fmtDateTime(r.start)}</td>
+                    <td>{fmtDateTime(r.finish)}</td>
+                    <td>{r.hours}</td>
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+        </>
+      )}
     </div>
   );
 }

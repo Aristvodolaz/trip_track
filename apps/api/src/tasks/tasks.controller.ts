@@ -24,6 +24,18 @@ export class TasksController {
     return this.tasks.get(user, id);
   }
 
+  @Post(':id/claim')
+  @Roles('ADMIN', 'PLANNER', 'VIEWER')
+  claim(@CurrentUser() user: AuthUser, @Param('id') id: string) {
+    return this.tasks.claim(user, id);
+  }
+
+  @Post(':id/release')
+  @Roles('ADMIN', 'PLANNER', 'VIEWER')
+  release(@CurrentUser() user: AuthUser, @Param('id') id: string) {
+    return this.tasks.release(user, id);
+  }
+
   @Post()
   @Roles('ADMIN', 'PLANNER')
   create(@CurrentUser() user: AuthUser, @Body() dto: CreateTaskDto) {

@@ -5,7 +5,10 @@ import {
   createTask,
   deleteTask,
   DEADLINE_TYPE_OPTIONS,
+  claimTask,
+  listEmployees,
   listTasks,
+  releaseTask,
   PRIORITY_OPTIONS,
   TASK_STATUS_OPTIONS,
   updateTask,
@@ -32,7 +35,11 @@ const taskSortValue = (t: TaskRow, k: TaskSortKey): string | number | null => {
 const dateOnly = (d: string | null) => (d ? d.slice(0, 10) : "");
 const parseCodes = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 
-export function Tasks({ canEdit }: { canEdit: boolean }) {
+export function Tasks({ canEdit, isViewer = false }: { canEdit: boolean; isViewer?: boolean }) {
+  const [ownId, setOwnId] = useState<string | null>(null);
+  useEffect(() => {
+    if (isViewer) void listEmployees().then((list) => setOwnId(list[0]?.id ?? null)).catch(() => setOwnId(null));
+  }, [isViewer]);
   const [tasks, setTasks] = useState<TaskRow[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -175,6 +182,11 @@ export function Tasks({ canEdit }: { canEdit: boolean }) {
             key={selected.id}
             task={selected}
             canEdit={canEdit}
+            claim={isViewer ? {
+              ownId,
+              onClaim: () => void run(() => claimTask(selected.id)),
+              onRelease: () => void run(() => releaseTask(selected.id)),
+            } : undefined}
             onSave={(body) => void run(() => updateTask(selected.id, body))}
             onDelete={() => {
               if (window.confirm(`Удалить задачу ${selected.code}?`)) {
@@ -193,11 +205,13 @@ export function Tasks({ canEdit }: { canEdit: boolean }) {
 function TaskEditor({
   task,
   canEdit,
+  claim,
   onSave,
   onDelete,
 }: {
   task: TaskRow;
   canEdit: boolean;
+  claim?: { ownId: string | null; onClaim: () => void; onRelease: () => void };
   onSave: (body: Record<string, unknown>) => void;
   onDelete: () => void;
 }) {
@@ -227,6 +241,18 @@ function TaskEditor({
   return (
     <div className="card">
       <h3>{task.code}</h3>
+      {claim && (
+        <div className="row">
+          {task.assigneeId === null && <span className="muted">Не закреплена</span>}
+          {task.assigneeId !== null && task.assigneeId === claim.ownId && <span>Закреплена за вами</span>}
+          {task.assigneeId !== null && task.assigneeId !== claim.ownId && <span className="muted">Закреплена за другим сотрудником</span>}
+          {(task.assigneeId === null || task.assigneeId === claim.ownId) && claim.ownId && (
+            task.assigneeId === null
+              ? <button type="button" className="primary" onClick={claim.onClaim}>Закрепить за собой</button>
+              : <button type="button" className="ghost" onClick={claim.onRelease}>Снять с себя</button>
+          )}
+        </div>
+      )}
       <form className="form" onSubmit={save}>
         <label>Название<input value={title} onChange={(e) => setTitle(e.target.value)} disabled={!canEdit} minLength={2} required /></label>
         <label>Статус

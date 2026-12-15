@@ -31,6 +31,13 @@ export class PlansController {
     return this.plans.capacity(user, dto.settings);
   }
 
+  // Занятость всех сотрудников: назначения последнего готового плана (видят все роли).
+  @Get('assignments')
+  @Roles('ADMIN', 'PLANNER', 'VIEWER')
+  latestAssignments(@CurrentUser() user: AuthUser) {
+    return this.plans.latestAssignments(user);
+  }
+
   @Get(':id')
   @Roles('ADMIN', 'PLANNER', 'VIEWER')
   get(@CurrentUser() user: AuthUser, @Param('id') id: string) {

@@ -116,25 +116,25 @@ export function EmployeeDetail({
       <p className="section-note">Изменения попадут в следующий расчёт плана. Подсказка «?» объясняет каждое поле.</p>
 
       <form className="form" onSubmit={save}>
-        <label>Имя <HelpTip label="Имя" text="Как сотрудник отображается в плане и задачах." /><input value={name} onChange={(e) => setName(e.target.value)} disabled={!canEdit} minLength={2} required /></label>
-        <label>Отдел <HelpTip label="Отдел" text="Необязательно. Для справки, например «Аналитика»." /><input value={department} onChange={(e) => setDepartment(e.target.value)} disabled={!canEdit} /></label>
-        <label>Должность <HelpTip label="Должность" text="Например, «Аналитик». Это не роль доступа в системе: её задают в блоке «Пользователи»." /><input value={role} onChange={(e) => setRole(e.target.value)} disabled={!canEdit} /></label>
-        <label>Навыки <HelpTip label="Навыки" text="Через запятую: название и уровень от 1 до 5, например SQL:4, BPMN:3. Учитываются, если в настройках выбран режим «С учётом компетенций»." />
+        <label><span className="field-title">Имя <HelpTip label="Имя" text="Как сотрудник отображается в плане и задачах." /></span><input value={name} onChange={(e) => setName(e.target.value)} disabled={!canEdit} minLength={2} required /></label>
+        <label><span className="field-title">Отдел <HelpTip label="Отдел" text="Необязательно. Для справки, например «Аналитика»." /></span><input value={department} onChange={(e) => setDepartment(e.target.value)} disabled={!canEdit} /></label>
+        <label><span className="field-title">Должность <HelpTip label="Должность" text="Например, «Аналитик». Это не роль доступа в системе: её задают в блоке «Пользователи»." /></span><input value={role} onChange={(e) => setRole(e.target.value)} disabled={!canEdit} /></label>
+        <label><span className="field-title">Навыки <HelpTip label="Навыки" text="Через запятую: название и уровень от 1 до 5, например SQL:4, BPMN:3. Учитываются, если в настройках выбран режим «С учётом компетенций»." /></span>
           <input value={skills} onChange={(e) => setSkills(e.target.value)} disabled={!canEdit} placeholder="SQL:4, BPMN:3" />
         </label>
-        <label>Фокус-фактор, % <HelpTip label="Фокус-фактор" text="Какую долю рабочего времени можно занять задачами. 80% — остальное остаётся на встречи, почту и прочее." />
+        <label><span className="field-title">Фокус-фактор, % <HelpTip label="Фокус-фактор" text="Какую долю рабочего времени можно занять задачами. 80% — остальное остаётся на встречи, почту и прочее." /></span>
           <input type="number" min={10} max={100} value={focus} onChange={(e) => setFocus(Number(e.target.value))} disabled={!canEdit} />
         </label>
-        <label>Макс. задач в работе (WIP) <HelpTip label="Макс. задач в работе" text="Сколько задач сотрудник может вести одновременно. Больше задач планировщик не назначит." />
+        <label><span className="field-title">Макс. задач в работе (WIP) <HelpTip label="Макс. задач в работе" text="Сколько задач сотрудник может вести одновременно. Больше задач планировщик не назначит." /></span>
           <input type="number" min={1} max={20} value={maxWip} onChange={(e) => setMaxWip(Number(e.target.value))} disabled={!canEdit} />
         </label>
-        <label>Начало рабочего дня <HelpTip label="Начало рабочего дня" text="Задачи назначаются только внутри рабочего дня. Шаг — 30 минут." />
+        <label><span className="field-title">Начало рабочего дня <HelpTip label="Начало рабочего дня" text="Задачи назначаются только внутри рабочего дня. Шаг — 30 минут." /></span>
           <input type="time" step={1800} value={start} onChange={(e) => setStart(e.target.value)} disabled={!canEdit} />
         </label>
-        <label>Конец рабочего дня <HelpTip label="Конец рабочего дня" text="Должен быть позже начала дня." />
+        <label><span className="field-title">Конец рабочего дня <HelpTip label="Конец рабочего дня" text="Должен быть позже начала дня." /></span>
           <input type="time" step={1800} value={end} onChange={(e) => setEnd(e.target.value)} disabled={!canEdit} />
         </label>
-        <label>Смещение от часового пояса организации, ч <HelpTip label="Смещение часового пояса" text="Для сотрудников в другом часовом поясе. 0 — тот же пояс, +3 — на три часа вперёд." />
+        <label><span className="field-title">Смещение от часового пояса организации, ч <HelpTip label="Смещение часового пояса" text="Для сотрудников в другом часовом поясе. 0 — тот же пояс, +3 — на три часа вперёд." /></span>
           <input type="number" min={-12} max={14} step={0.5} value={offset} onChange={(e) => setOffset(Number(e.target.value))} disabled={!canEdit} />
         </label>
         <fieldset>

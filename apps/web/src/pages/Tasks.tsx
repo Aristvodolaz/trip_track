@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PRIORITY_LABEL, TASK_STATUS_LABEL } from "../format";
 import {
   createTask,
   deleteTask,
@@ -11,11 +12,8 @@ import {
 } from "../api";
 
 const DEADLINE_LABEL: Record<string, string> = { HARD: "жёсткий", SOFT: "желательный", NONE: "нет", INTERNAL_SLA: "внутренний SLA" };
-const STATUS_TEXT: Record<string, string> = {
-  BACKLOG: "Бэклог", READY: "Готова", PLANNED: "Запланирована", IN_PROGRESS: "В работе",
-  BLOCKED: "Заблокирована", REVIEW: "На проверке", DONE: "Готово", CANCELLED: "Отменена",
-};
-const PRIORITY_TEXT: Record<string, string> = { CRITICAL: "Критичный", HIGH: "Высокий", MEDIUM: "Средний", LOW: "Низкий" };
+const STATUS_TEXT = TASK_STATUS_LABEL;
+const PRIORITY_TEXT = PRIORITY_LABEL;
 
 const dateOnly = (d: string | null) => (d ? d.slice(0, 10) : "");
 const parseCodes = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);

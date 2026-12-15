@@ -39,10 +39,16 @@ export default function App() {
   const [running, setRunning] = useState(false);
   const [stage, setStage] = useState("");
   const [runError, setRunError] = useState<string | null>(null);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  // Тема: сохранённый выбор, иначе системная. Выбор запоминается в браузере.
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") return saved;
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
   }, [theme]);
 
   // Заголовок вкладки и фокус на заголовке страницы при смене раздела (не при первом открытии).
@@ -134,7 +140,7 @@ export default function App() {
           <button className="ghost" onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
             {theme === "light" ? "Тёмная тема" : "Светлая тема"}
           </button>
-          <button className="ghost" onClick={logout}>Выйти</button>
+          <button className="link" onClick={logout}>Выйти</button>
           <p className="muted small">Данные демонстрационные и синтетические.</p>
         </div>
       </aside>
@@ -163,7 +169,12 @@ export default function App() {
 
         {runError && <div className="banner error" role="alert">Ошибка расчёта: {runError}</div>}
         {loadError && <div className="banner error" role="alert">Не удалось загрузить данные: {loadError}</div>}
-        {!input && !loadError && <div className="banner" role="status">Загрузка данных…</div>}
+        {!input && !loadError && (
+          <div className="stack" role="status" aria-label="Загрузка данных">
+            <div className="skeleton" style={{ height: 88 }} />
+            <div className="skeleton" style={{ height: 220 }} />
+          </div>
+        )}
 
         {page === "team" && <section className="content"><Team me={me} /></section>}
         {page === "tasks" && <section className="content"><Tasks canEdit={me.role !== "VIEWER"} /></section>}

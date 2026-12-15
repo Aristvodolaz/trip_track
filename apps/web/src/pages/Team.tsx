@@ -125,11 +125,11 @@ export function Team({ me }: { me: Me }) {
           {canEdit && (
             <form onSubmit={addEmployee} className="stack">
               <label>
-                Код <HelpTip label="Код" text="Короткий уникальный идентификатор, например AN-14. Помогает различать сотрудников с одинаковыми именами." />
+                <span className="field-title">Код <HelpTip label="Код" text="Короткий уникальный идентификатор, например AN-14. Помогает различать сотрудников с одинаковыми именами." /></span>
                 <input placeholder="например AN-14" value={code} onChange={(e) => setCode(e.target.value)} required />
               </label>
               <label>
-                Имя <HelpTip label="Имя" text="Как сотрудник будет отображаться в плане и задачах. Минимум 2 символа." />
+                <span className="field-title">Имя <HelpTip label="Имя" text="Как сотрудник будет отображаться в плане и задачах. Минимум 2 символа." /></span>
                 <input placeholder="ФИО или псевдоним" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} />
               </label>
               <button className="primary">Добавить сотрудника</button>

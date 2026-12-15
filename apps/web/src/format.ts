@@ -47,3 +47,10 @@ export function toCsv(rows: Record<string, string | number | null | undefined>[]
   };
   return [cols.join(";"), ...rows.map((r) => cols.map((c) => esc(r[c])).join(";"))].join("\n");
 }
+
+export const TASK_STATUS_LABEL: Record<string, string> = {
+  BACKLOG: "Бэклог", READY: "Готова", PLANNED: "Запланирована", IN_PROGRESS: "В работе",
+  BLOCKED: "Заблокирована", REVIEW: "На проверке", DONE: "Готово", CANCELLED: "Отменена",
+};
+
+export const RISK_LABEL: Record<string, string> = { HIGH: "Высокий", MEDIUM: "Средний", LOW: "Низкий", NONE: "—" };

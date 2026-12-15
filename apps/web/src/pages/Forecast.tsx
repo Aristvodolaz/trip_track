@@ -1,6 +1,6 @@
 import type { PlanResult } from "../types";
 import { Empty } from "../components/Empty";
-import { fmtDateTime } from "../format";
+import { RISK_LABEL, fmtDateTime } from "../format";
 import { ProbBar } from "../components/ProbBar";
 import { Kpi } from "../components/Kpi";
 
@@ -42,7 +42,7 @@ export function Forecast({ result }: { result: PlanResult | null }) {
                 <td>{fmtDateTime(t.p90_finish)}</td>
                 <td>{t.deadline ? fmtDateTime(t.deadline) : "—"}</td>
                 <td><ProbBar value={t.deadline_probability} label={`Вероятность к сроку, задача ${id}`} /></td>
-                <td><span className={`risk risk-${t.risk.toLowerCase()}`}>{t.risk === "NONE" ? "—" : t.risk}</span></td>
+                <td><span className={`risk risk-${t.risk.toLowerCase()}`}>{RISK_LABEL[t.risk] ?? t.risk}</span></td>
               </tr>
             ))}
           </tbody>

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import type { PlanResult, PlanningInput } from "../types";
-import { DEADLINE_LABEL, PRIORITY_LABEL, fmtDate, fmtDateTime, pct, toCsv } from "../format";
+import { DEADLINE_LABEL, PRIORITY_LABEL, RISK_LABEL, TASK_STATUS_LABEL, fmtDate, fmtDateTime, pct, toCsv } from "../format";
 import { Empty } from "../components/Empty";
 
 type SortKey = "id" | "priority" | "remaining" | "deadline" | "p50" | "prob" | "status";
@@ -120,7 +120,7 @@ export function Backlog({ input, result }: { input: PlanningInput; result: PlanR
         <input aria-label="Поиск по ID, названию, проекту" placeholder="Поиск по ID, названию, проекту" value={q} onChange={(e) => setQ(e.target.value)} />
         <select aria-label="Фильтр по статусу" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">Все статусы</option>
-          {["BACKLOG", "READY", "PLANNED", "IN_PROGRESS", "BLOCKED", "REVIEW", "DONE", "CANCELLED"].map((s) => <option key={s} value={s}>{s}</option>)}
+          {Object.entries(TASK_STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
         <select aria-label="Фильтр по приоритету" value={priority} onChange={(e) => setPriority(e.target.value)}>
           <option value="">Все приоритеты</option>
@@ -175,8 +175,8 @@ export function Backlog({ input, result }: { input: PlanningInput; result: PlanR
                 <td>{result ? fmtDateTime(r.p90) : "—"}</td>
                 <td title={DEADLINE_LABEL[r.deadlineType]}>{r.deadline ? fmtDate(r.deadline) : "—"}</td>
                 <td>{pct(r.prob)}</td>
-                <td><span className={`risk risk-${r.risk.toLowerCase()}`}>{r.risk === "NONE" ? "—" : r.risk}</span></td>
-                <td>{r.status}</td>
+                <td><span className={`risk risk-${r.risk.toLowerCase()}`}>{RISK_LABEL[r.risk] ?? r.risk}</span></td>
+                <td>{TASK_STATUS_LABEL[r.status] ?? r.status}</td>
               </tr>
             ))}
             {last < total && <tr aria-hidden="true" style={{ height: (total - last) * ROW_H }}><td colSpan={15} /></tr>}

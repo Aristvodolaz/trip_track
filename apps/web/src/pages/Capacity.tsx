@@ -43,7 +43,7 @@ export function Capacity({ input }: { input: PlanningInput }) {
           </div>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Доп. сотрудников</th><th>Все задачи назначены</th><th>Жёстких дедлайнов нарушено</th><th>Завершение бэклога</th></tr></thead>
+              <thead><tr><th scope="col">Доп. сотрудников</th><th scope="col">Все задачи назначены</th><th scope="col">Жёстких дедлайнов нарушено</th><th scope="col">Завершение бэклога</th></tr></thead>
               <tbody>
                 {(res.scenarios ?? []).map((s) => (
                   <tr key={s.extra_employees}>

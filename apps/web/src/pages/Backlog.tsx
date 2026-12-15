@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { PlanResult, PlanningInput } from "../types";
 import { DEADLINE_LABEL, PRIORITY_LABEL, fmtDate, fmtDateTime, pct, toCsv } from "../format";
 import { Empty } from "../components/Empty";
 
 type SortKey = "id" | "priority" | "remaining" | "deadline" | "p50" | "prob" | "status";
+const ROW_H = 37; // keep in sync with table.virt td height in styles.css
+const OVERSCAN = 8;
 const PRIORITY_ORDER: Record<string, number> = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
 
 export function Backlog({ input, result }: { input: PlanningInput; result: PlanResult | null }) {
@@ -11,6 +13,9 @@ export function Backlog({ input, result }: { input: PlanningInput; result: PlanR
   const [status, setStatus] = useState("");
   const [priority, setPriority] = useState("");
   const [sort, setSort] = useState<{ key: SortKey; asc: boolean }>({ key: "priority", asc: true });
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [scroll, setScroll] = useState({ top: 0, h: 600 });
+  const [active, setActive] = useState(0);
 
   const rows = useMemo(() => {
     const assign = new Map(result?.assignments.map((a) => [a.task_id, a]) ?? []);
@@ -62,14 +67,38 @@ export function Backlog({ input, result }: { input: PlanningInput; result: PlanR
     });
 
   const header = (key: SortKey, label: string) => (
-    <th>
+    <th aria-sort={sort.key === key ? (sort.asc ? "ascending" : "descending") : "none"} className={key === "id" ? "sticky-col" : undefined}>
       <button className="link" onClick={() => setSort({ key, asc: sort.key === key ? !sort.asc : true })}>
-        {label}{sort.key === key ? (sort.asc ? " ▲" : " ▼") : ""}
+        {label}{sort.key === key ? <span aria-hidden="true">{sort.asc ? " ▲" : " ▼"}</span> : ""}
       </button>
     </th>
   );
 
   if (input.tasks.length === 0) return <Empty title="Бэклог пуст" text="Загрузите задачи или выберите набор данных в боковой панели." />;
+
+  const total = filtered.length;
+  const first = Math.max(0, Math.floor(scroll.top / ROW_H) - OVERSCAN);
+  const last = Math.min(total, Math.ceil((scroll.top + scroll.h) / ROW_H) + OVERSCAN);
+  const visible = filtered.slice(first, last);
+
+  const moveTo = (i: number) => {
+    const el = wrapRef.current;
+    if (!el || total === 0) return;
+    const n = Math.max(0, Math.min(total - 1, i));
+    setActive(n);
+    const head = el.querySelector("thead")?.clientHeight ?? ROW_H;
+    const top = n * ROW_H;
+    if (top < el.scrollTop) el.scrollTop = top;
+    else if (top + ROW_H > el.scrollTop + el.clientHeight - head) el.scrollTop = top + ROW_H - el.clientHeight + head;
+  };
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if ((e.target as HTMLElement).closest("button")) return; // let header buttons keep Enter/Space
+    const page = Math.max(1, Math.floor((wrapRef.current?.clientHeight ?? 600) / ROW_H) - 1);
+    const next: Record<string, number> = {
+      ArrowDown: active + 1, ArrowUp: active - 1, PageDown: active + page, PageUp: active - page, Home: 0, End: total - 1,
+    };
+    if (e.key in next) { e.preventDefault(); moveTo(next[e.key]); }
+  };
 
   const exportCsv = () => {
     const csv = toCsv(filtered.map((r) => ({
@@ -88,43 +117,52 @@ export function Backlog({ input, result }: { input: PlanningInput; result: PlanR
   return (
     <div className="stack">
       <div className="toolbar">
-        <input placeholder="Поиск по ID, названию, проекту" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+        <input aria-label="Поиск по ID, названию, проекту" placeholder="Поиск по ID, названию, проекту" value={q} onChange={(e) => setQ(e.target.value)} />
+        <select aria-label="Фильтр по статусу" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">Все статусы</option>
           {["BACKLOG", "READY", "PLANNED", "IN_PROGRESS", "BLOCKED", "REVIEW", "DONE", "CANCELLED"].map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
-        <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+        <select aria-label="Фильтр по приоритету" value={priority} onChange={(e) => setPriority(e.target.value)}>
           <option value="">Все приоритеты</option>
           {Object.entries(PRIORITY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
         <button onClick={exportCsv}>Экспорт CSV</button>
         <span className="muted small">{filtered.length} из {rows.length}</span>
       </div>
-      <div className="table-wrap">
-        <table>
+      <div
+        className="table-wrap"
+        role="region"
+        ref={wrapRef}
+        tabIndex={0}
+        aria-label="Таблица бэклога. Стрелки, PageUp/PageDown, Home/End — навигация по строкам"
+        onKeyDown={onKeyDown}
+        onScroll={(e) => setScroll({ top: e.currentTarget.scrollTop, h: e.currentTarget.clientHeight })}
+      >
+        <table className="virt" aria-rowcount={total + 1}>
           <thead>
             <tr>
               {header("id", "ID")}
-              <th>Название</th>
-              <th>Проект</th>
+              <th scope="col">Название</th>
+              <th scope="col">Проект</th>
               {header("priority", "Приоритет")}
-              <th>Оценка, ч</th>
+              <th scope="col">Оценка, ч</th>
               {header("remaining", "Осталось, ч")}
-              <th>Исполнитель</th>
-              <th>Прогноз начала</th>
+              <th scope="col">Исполнитель</th>
+              <th scope="col">Прогноз начала</th>
               {header("p50", "P50")}
-              <th>P80</th>
-              <th>P90</th>
+              <th scope="col">P80</th>
+              <th scope="col">P90</th>
               {header("deadline", "Дедлайн")}
               {header("prob", "Вероятность")}
-              <th>Риск</th>
+              <th scope="col">Риск</th>
               {header("status", "Статус")}
             </tr>
           </thead>
           <tbody>
-            {filtered.map((r) => (
-              <tr key={r.id}>
-                <td>{r.id}</td>
+            {first > 0 && <tr aria-hidden="true" style={{ height: first * ROW_H }}><td colSpan={15} /></tr>}
+            {visible.map((r, k) => (
+              <tr key={r.id} aria-rowindex={first + k + 2} aria-selected={first + k === active} className={first + k === active ? "selected" : undefined} onClick={() => setActive(first + k)}>
+                <td className="sticky-col">{r.id}</td>
                 <td>{r.title}</td>
                 <td>{r.project}</td>
                 <td>{PRIORITY_LABEL[r.priority] ?? r.priority}</td>
@@ -141,6 +179,7 @@ export function Backlog({ input, result }: { input: PlanningInput; result: PlanR
                 <td>{r.status}</td>
               </tr>
             ))}
+            {last < total && <tr aria-hidden="true" style={{ height: (total - last) * ROW_H }}><td colSpan={15} /></tr>}
           </tbody>
         </table>
       </div>

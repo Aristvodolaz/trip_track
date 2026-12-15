@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 // Всплывающая подсказка по клику или клавишам Enter/Space. Закрывается по Escape и клику вне неё.
 // Элемент — span с role="button", а не button: внутри <label> настоящая кнопка перехватила бы фокус поля.
-export function HelpTip({ text }: { text: string }) {
+export function HelpTip({ text, label }: { text: string; label?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const id = useId();
@@ -29,7 +29,7 @@ export function HelpTip({ text }: { text: string }) {
         role="button"
         tabIndex={0}
         className="help-btn"
-        aria-label="Подсказка"
+        aria-label={label ? `Подсказка: ${label}` : "Подсказка"}
         aria-expanded={open}
         aria-describedby={open ? id : undefined}
         onClick={(e) => {

@@ -75,7 +75,7 @@ export function Team({ me }: { me: Me }) {
                 <option key={r} value={r}>{ROLE_LABEL[r]}</option>
               ))}
             </select>
-            <HelpTip text="Администратор — всё, включая пользователей. Планировщик — сотрудники, задачи и расчёт плана. Наблюдатель — только просмотр." />
+            <HelpTip label="Роль" text="Администратор — всё, включая пользователей. Планировщик — сотрудники, задачи и расчёт плана. Наблюдатель — только просмотр." />
             <button className="primary">Создать приглашение</button>
           </form>
           {issued && (
@@ -92,8 +92,9 @@ export function Team({ me }: { me: Me }) {
         <div className="card">
           <h3>Пользователи</h3>
           <p className="section-note">Люди, которые входят в систему. Роль определяет, что они могут менять.</p>
+          <div className="table-wrap">
           <table>
-            <thead><tr><th>Имя</th><th>Email</th><th>Роль</th></tr></thead>
+            <thead><tr><th scope="col">Имя</th><th scope="col">Email</th><th scope="col">Роль</th></tr></thead>
             <tbody>
               {users.map((u) => (
                 <tr key={u.id}>
@@ -104,6 +105,7 @@ export function Team({ me }: { me: Me }) {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 
@@ -123,11 +125,11 @@ export function Team({ me }: { me: Me }) {
           {canEdit && (
             <form onSubmit={addEmployee} className="stack">
               <label>
-                Код <HelpTip text="Короткий уникальный идентификатор, например AN-14. Помогает различать сотрудников с одинаковыми именами." />
+                Код <HelpTip label="Код" text="Короткий уникальный идентификатор, например AN-14. Помогает различать сотрудников с одинаковыми именами." />
                 <input placeholder="например AN-14" value={code} onChange={(e) => setCode(e.target.value)} required />
               </label>
               <label>
-                Имя <HelpTip text="Как сотрудник будет отображаться в плане и задачах. Минимум 2 символа." />
+                Имя <HelpTip label="Имя" text="Как сотрудник будет отображаться в плане и задачах. Минимум 2 символа." />
                 <input placeholder="ФИО или псевдоним" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} />
               </label>
               <button className="primary">Добавить сотрудника</button>

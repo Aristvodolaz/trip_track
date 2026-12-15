@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getToken, loadInput, me as fetchMe, runPlan, setToken, ApiError, type Me } from "./api";
 import { Backlog } from "./pages/Backlog";
 import { Capacity } from "./pages/Capacity";
@@ -44,6 +44,21 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  // Заголовок вкладки и фокус на заголовке страницы при смене раздела (не при первом открытии).
+  const pageLabel = PAGES.find((p) => p.id === page)?.label;
+  const h1Ref = useRef<HTMLHeadingElement>(null);
+  const pageMounted = useRef(false);
+  useEffect(() => {
+    document.title = pageLabel ? `${pageLabel} · ResourceFlow AI` : "ResourceFlow AI";
+  }, [pageLabel]);
+  useEffect(() => {
+    if (!pageMounted.current) {
+      pageMounted.current = true;
+      return;
+    }
+    h1Ref.current?.focus();
+  }, [page]);
 
   const logout = useCallback(() => {
     setToken(null);
@@ -94,14 +109,15 @@ export default function App() {
     }
   };
 
-  if (!authChecked) return <div className="banner">Проверка входа…</div>;
+  if (!authChecked) return <div className="banner" role="status">Проверка входа…</div>;
   if (!me) return <Login onAuthed={() => void fetchMe().then(setMe)} />;
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main">Перейти к содержимому</a>
       <aside className="sidebar">
         <div className="brand">ResourceFlow AI</div>
-        <nav>
+        <nav aria-label="Основное меню">
           {GROUPS.map((g) => (
             <div key={g} className="nav-group">
               <div className="nav-group-title">{g}</div>
@@ -123,10 +139,10 @@ export default function App() {
         </div>
       </aside>
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <header className="topbar">
           <div>
-            <h1>{PAGES.find((p) => p.id === page)?.label}</h1>
+            <h1 ref={h1Ref} tabIndex={-1}>{pageLabel}</h1>
             <p className="page-hint">{PAGES.find((p) => p.id === page)?.hint}</p>
             {result && (
               <span className={`status status-${result.status.toLowerCase()}`}>
@@ -138,16 +154,16 @@ export default function App() {
           {me.role !== "VIEWER" && (
             <div className="toolbar">
               <button className="primary" onClick={distribute} disabled={!input || running}>
-                {running ? `Расчёт: ${stage}…` : "Распределить задачи"}
+                <span role="status">{running ? `Расчёт: ${stage}…` : "Распределить задачи"}</span>
               </button>
-              <HelpTip text="Расчёт учитывает задачи, команду и настройки. Результат откроется на странице «План ресурсов»." />
+              <HelpTip label="Запуск расчёта" text="Расчёт учитывает задачи, команду и настройки. Результат откроется на странице «План ресурсов»." />
             </div>
           )}
         </header>
 
         {runError && <div className="banner error" role="alert">Ошибка расчёта: {runError}</div>}
         {loadError && <div className="banner error" role="alert">Не удалось загрузить данные: {loadError}</div>}
-        {!input && !loadError && <div className="banner">Загрузка данных…</div>}
+        {!input && !loadError && <div className="banner" role="status">Загрузка данных…</div>}
 
         {page === "team" && <section className="content"><Team me={me} /></section>}
         {page === "tasks" && <section className="content"><Tasks canEdit={me.role !== "VIEWER"} /></section>}

@@ -105,7 +105,7 @@ export function PlanView({ input, result, onRun, running }: { input: PlanningInp
                 <>
                   <h4>Альтернативы (проверены по ограничениям)</h4>
                   <table className="compact">
-                    <thead><tr><th>Исполнитель</th><th>Завершение</th><th>Дедлайн</th></tr></thead>
+                    <thead><tr><th scope="col">Исполнитель</th><th scope="col">Завершение</th><th scope="col">Дедлайн</th></tr></thead>
                     <tbody>
                       {chosen.alternatives.map((alt) => (
                         <tr key={alt.employee_id}>

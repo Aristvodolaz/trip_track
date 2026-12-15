@@ -32,10 +32,10 @@ export function Login({ onAuthed }: { onAuthed: () => void }) {
       <form className="card form login-card" onSubmit={submit}>
         <h1>ResourceFlow AI</h1>
         <div className="row">
-          <button type="button" className={mode === "login" ? "primary" : "ghost"} onClick={() => setMode("login")}>
+          <button type="button" aria-pressed={mode === "login"} className={mode === "login" ? "primary" : "ghost"} onClick={() => setMode("login")}>
             Вход
           </button>
-          <button type="button" className={mode === "invite" ? "primary" : "ghost"} onClick={() => setMode("invite")}>
+          <button type="button" aria-pressed={mode === "invite"} className={mode === "invite" ? "primary" : "ghost"} onClick={() => setMode("invite")}>
             Принять приглашение
           </button>
         </div>

@@ -4,7 +4,7 @@
   --line: rgba(16, 40, 44, 0.09); --line-strong: rgba(16, 40, 44, 0.18); --row-hover: #f3f8f8;
   --accent: #0f7d80; --accent-hover: #0b6a6d; --accent-ink: #ffffff; --accent-soft: rgba(15, 125, 128, 0.12);
   --ok: #1d7a35; --warn: #a85a00; --bad: #c4262e;
-  --bar: #0f7d80; --bar-fixed: #8a9ca0; --weekend: #eef3f3;
+  --bar: #0f7d80; --bar-fixed: #5b6d72; --weekend: #eef3f3;
   --glass: rgba(244, 247, 247, 0.82);
   --shadow: 0 1px 2px rgba(16, 40, 44, 0.04), 0 4px 16px rgba(16, 40, 44, 0.05);
   --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 17px; --fs-xl: 26px; --fs-2xl: 28px;
@@ -22,7 +22,7 @@
   --line: rgba(255, 255, 255, 0.1); --line-strong: rgba(255, 255, 255, 0.2); --row-hover: #1b2d33;
   --accent: #3fc1c4; --accent-hover: #5fd0d2; --accent-ink: #04191b; --accent-soft: rgba(63, 193, 196, 0.16);
   --ok: #3ccf6e; --warn: #f0b429; --bad: #ff6b6b;
-  --bar: #3fc1c4; --bar-fixed: #5d7377; --weekend: #1b2d33;
+  --bar: #3fc1c4; --bar-fixed: #7f9a9f; --weekend: #1b2d33;
   --glass: rgba(21, 35, 42, 0.8);
   --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.3); --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.5);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
@@ -84,13 +84,16 @@ button.primary { background: var(--accent); color: var(--accent-ink); border-col
 button.primary:hover:not(:disabled) { background: var(--accent-hover); }
 button.ghost { background: none; border-color: transparent; box-shadow: none; }
 button.ghost:hover:not(:disabled) { background: var(--accent-soft); }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 10; padding: 8px 12px; border-radius: var(--radius-xs); background: var(--panel); color: var(--ink); }
+.skip-link:focus { left: 12px; }
+main:focus { outline: none; }
 button.link { background: none; border: none; padding: 0; font-weight: 500; color: var(--accent); cursor: pointer; box-shadow: none; }
 button.link:hover:not(:disabled) { text-decoration: underline; background: none; }
 input, select {
   background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
   padding: 7px 10px; transition: border-color var(--dur) ease, box-shadow var(--dur) ease;
 }
-input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 label.check { display: flex; gap: 8px; align-items: center; }
 .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-sm); color: var(--muted); }
@@ -121,7 +124,8 @@ table.compact td { padding: 5px 8px; border-bottom: none; white-space: normal; }
 .gantt-row { border-top: 1px solid var(--line); height: 38px; }
 .gantt-track { position: relative; height: 100%; background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: calc(100% / 1) 100%; }
 .bar { position: absolute; top: 7px; height: 24px; min-width: 6px; background: var(--bar); color: var(--accent-ink); border: none; border-radius: var(--radius-xs); padding: 0 8px; font-size: var(--fs-xs); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar.fixed { background: var(--bar-fixed); }
+/* Фиксированные задачи отличаются штриховкой, а не только цветом */
+.bar.fixed { background: var(--bar-fixed) repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0 4px, transparent 4px 8px); }
 .bar.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
 .empty h3 { margin: 0; }
 
@@ -142,7 +146,7 @@ ul.plain.selectable li { display: block; }
 ul.plain.selectable .nav { width: 100%; text-align: left; }
 fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 10px; }
 label.check { flex-direction: row !important; align-items: center; gap: 6px; }
-button.small { padding: 3px 11px; font-size: var(--fs-sm); }
+button.small { padding: 3px 11px; min-height: 24px; font-size: var(--fs-sm); }
 
 /* Список слева и карточка справа: список получает всю ширину, редактор — фиксированную */
 .split-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 16px; align-items: start; }
@@ -182,7 +186,7 @@ tr.selected td { background: var(--accent-soft); }
 /* Всплывающие подсказки (HelpTip) */
 .help { display: inline-flex; position: relative; vertical-align: middle; margin-left: 6px; }
 .help-btn {
-  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
   background: var(--accent-soft); color: var(--accent); font-size: var(--fs-xs); font-weight: 600;
   cursor: pointer; user-select: none; line-height: 1;
 }
@@ -215,3 +219,10 @@ button[aria-busy="true"]::after { content: ""; display: inline-block; width: 10p
   /* без вращения индикатор остаётся видимым как статичная точка */
   button[aria-busy="true"]::after { border-right-color: currentColor; opacity: .6; }
 }
+
+/* Backlog virtualized table: fixed row height, sticky ID column */
+table.virt td { height: 37px; box-sizing: border-box; padding-block: 0; overflow: hidden; text-overflow: ellipsis; max-width: 320px; }
+table.virt .sticky-col { position: sticky; left: 0; z-index: 1; background: var(--panel); }
+table.virt th.sticky-col { z-index: 2; }
+table.virt tr.selected td.sticky-col { background: var(--accent-soft); }
+.table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }

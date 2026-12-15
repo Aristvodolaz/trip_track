@@ -85,11 +85,24 @@ export function Tasks({ canEdit }: { canEdit: boolean }) {
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th>Код</th><th>Название</th><th>Статус</th><th>Приоритет</th><th>Оценка, ч</th><th>Срок</th></tr>
+                <tr><th scope="col">Код</th><th scope="col">Название</th><th scope="col">Статус</th><th scope="col">Приоритет</th><th scope="col">Оценка, ч</th><th scope="col">Срок</th></tr>
               </thead>
               <tbody>
                 {tasks.map((t) => (
-                  <tr key={t.id} onClick={() => setSelectedId(t.id)} className={t.id === selectedId ? "selected" : undefined} style={{ cursor: "pointer" }}>
+                  <tr
+                    key={t.id}
+                    tabIndex={0}
+                    aria-selected={t.id === selectedId}
+                    onClick={() => setSelectedId(t.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedId(t.id);
+                      }
+                    }}
+                    className={t.id === selectedId ? "selected" : undefined}
+                    style={{ cursor: "pointer" }}
+                  >
                     <td>{t.code}</td>
                     <td>{t.title}</td>
                     <td>{STATUS_TEXT[t.status] ?? t.status}</td>
@@ -105,9 +118,9 @@ export function Tasks({ canEdit }: { canEdit: boolean }) {
           {canEdit && (
             <form className="stack" onSubmit={create}>
               <h4>Новая задача</h4>
-              <input placeholder="код, например TASK-051" value={code} onChange={(e) => setCode(e.target.value)} required />
-              <input placeholder="название" value={title} onChange={(e) => setTitle(e.target.value)} required minLength={2} />
-              <input placeholder="оценка, часов" type="number" min={0} step={0.5} value={estimate} onChange={(e) => setEstimate(e.target.value)} />
+              <input aria-label="код задачи" placeholder="код, например TASK-051" value={code} onChange={(e) => setCode(e.target.value)} required />
+              <input aria-label="название задачи" placeholder="название" value={title} onChange={(e) => setTitle(e.target.value)} required minLength={2} />
+              <input aria-label="оценка, часов" placeholder="оценка, часов" type="number" min={0} step={0.5} value={estimate} onChange={(e) => setEstimate(e.target.value)} />
               <input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} aria-label="срок" />
               <select value={deadlineType} onChange={(e) => setDeadlineType(e.target.value)} aria-label="тип срока">
                 {DEADLINE_TYPE_OPTIONS.map((d) => <option key={d} value={d}>{DEADLINE_LABEL[d]}</option>)}
@@ -115,7 +128,7 @@ export function Tasks({ canEdit }: { canEdit: boolean }) {
               <select value={priority} onChange={(e) => setPriority(e.target.value)} aria-label="приоритет">
                 {PRIORITY_OPTIONS.map((p) => <option key={p} value={p}>{PRIORITY_TEXT[p]}</option>)}
               </select>
-              <input placeholder="зависимости: коды через запятую" value={deps} onChange={(e) => setDeps(e.target.value)} />
+              <input aria-label="зависимости, коды через запятую" placeholder="зависимости: коды через запятую" value={deps} onChange={(e) => setDeps(e.target.value)} />
               <button className="primary">Создать задачу</button>
             </form>
           )}

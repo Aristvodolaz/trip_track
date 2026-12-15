@@ -64,7 +64,7 @@ export function History({
         {plans.length > 0 && (
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Запущен</th><th>Статус</th><th>Завершён</th><th></th></tr></thead>
+              <thead><tr><th scope="col">Запущен</th><th scope="col">Статус</th><th scope="col">Завершён</th><th scope="col"></th></tr></thead>
               <tbody>
                 {plans.map((p) => (
                   <tr key={p.id}>
@@ -93,7 +93,7 @@ export function History({
           {audit.length > 0 && (
             <div className="table-wrap">
               <table>
-                <thead><tr><th>Время</th><th>Действие</th><th>Объект</th><th>Детали</th></tr></thead>
+                <thead><tr><th scope="col">Время</th><th scope="col">Действие</th><th scope="col">Объект</th><th scope="col">Детали</th></tr></thead>
                 <tbody>
                   {audit.map((e) => (
                     <tr key={e.id}>

@@ -27,8 +27,8 @@ export function Forecast({ result }: { result: PlanResult | null }) {
         <table>
           <thead>
             <tr>
-              <th>Задача</th><th>Исполнитель</th><th>Источник оценки</th><th>P50 завершения</th><th>P80</th><th>P90</th>
-              <th>Дедлайн</th><th>Вероятность к сроку</th><th>Риск</th>
+              <th scope="col">Задача</th><th scope="col">Исполнитель</th><th scope="col">Источник оценки</th><th scope="col">P50 завершения</th><th scope="col">P80</th><th scope="col">P90</th>
+              <th scope="col">Дедлайн</th><th scope="col">Вероятность к сроку</th><th scope="col">Риск</th>
             </tr>
           </thead>
           <tbody>

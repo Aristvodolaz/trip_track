@@ -31,7 +31,7 @@ export class EmployeesController {
   }
 
   @Patch(':id')
-  @Roles('ADMIN', 'PLANNER')
+  @Roles('ADMIN', 'PLANNER', 'VIEWER')
   update(@CurrentUser() user: AuthUser, @Param('id') id: string, @Body() dto: UpdateEmployeeDto) {
     return this.employees.update(user, id, dto);
   }
@@ -43,25 +43,25 @@ export class EmployeesController {
   }
 
   @Post(':id/absences')
-  @Roles('ADMIN', 'PLANNER')
+  @Roles('ADMIN', 'PLANNER', 'VIEWER')
   addAbsence(@CurrentUser() user: AuthUser, @Param('id') id: string, @Body() dto: AbsenceDto) {
     return this.employees.addAbsence(user, id, dto);
   }
 
   @Delete(':id/absences/:absenceId')
-  @Roles('ADMIN', 'PLANNER')
+  @Roles('ADMIN', 'PLANNER', 'VIEWER')
   removeAbsence(@CurrentUser() user: AuthUser, @Param('id') id: string, @Param('absenceId') absenceId: string) {
     return this.employees.removeAbsence(user, id, absenceId);
   }
 
   @Post(':id/meetings')
-  @Roles('ADMIN', 'PLANNER')
+  @Roles('ADMIN', 'PLANNER', 'VIEWER')
   addMeeting(@CurrentUser() user: AuthUser, @Param('id') id: string, @Body() dto: MeetingDto) {
     return this.employees.addMeeting(user, id, dto);
   }
 
   @Delete(':id/meetings/:meetingId')
-  @Roles('ADMIN', 'PLANNER')
+  @Roles('ADMIN', 'PLANNER', 'VIEWER')
   removeMeeting(@CurrentUser() user: AuthUser, @Param('id') id: string, @Param('meetingId') meetingId: string) {
     return this.employees.removeMeeting(user, id, meetingId);
   }

@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '../generated/prisma/client.js';
 import { decodeEmployee, toJson } from '../common/json.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -39,7 +39,7 @@ export class EmployeesService {
 
   async list(actor: AuthUser) {
     const rows = await this.prisma.employee.findMany({
-      where: { orgId: actor.orgId },
+      where: { orgId: actor.orgId, ...(actor.role === 'VIEWER' ? { userId: actor.id } : {}) },
       include: { absences: true, meetings: true },
       orderBy: { code: 'asc' },
     });
@@ -51,7 +51,8 @@ export class EmployeesService {
       where: { id, orgId: actor.orgId },
       include: { absences: true, meetings: true },
     });
-    if (!e) throw new NotFoundException('Сотрудник не найден');
+    // Наблюдатель видит и меняет только свою карточку; чужая для него не существует.
+    if (!e || (actor.role === 'VIEWER' && e.userId !== actor.id)) throw new NotFoundException('Сотрудник не найден');
     return decodeEmployee(e);
   }
 
@@ -89,6 +90,12 @@ export class EmployeesService {
 
   async update(actor: AuthUser, id: string, dto: UpdateEmployeeDto) {
     const current = await this.get(actor, id);
+    if (actor.role === 'VIEWER') {
+      // Самостоятельно меняется только рабочее время и часовой пояс; остальное — у планировщика.
+      const own = new Set(['workStartMinute', 'workEndMinute', 'utcOffsetMinutes', 'workingWeekdays']);
+      const forbidden = Object.keys(dto).filter((k) => dto[k as keyof UpdateEmployeeDto] !== undefined && !own.has(k));
+      if (forbidden.length) throw new ForbiddenException('Наблюдатель может менять только рабочее время и часовой пояс');
+    }
     checkSkills(dto.skills);
     checkGrid([
       ['workStartMinute', dto.workStartMinute],

@@ -67,12 +67,14 @@ model Employee {
   utcOffsetMinutes  Int          @default(0)
   maxWip            Int          @default(3)
   availableForTasks Boolean      @default(true)
+  userId            String?      @db.NVarChar(64) // учётная запись, которая сама ведёт свои отсутствия и встречи
   createdAt         DateTime     @default(now())
   org               Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
   absences          Absence[]
   meetings          Meeting[]
 
   @@unique([orgId, code])
+  @@index([userId])
 }
 
 model Absence {

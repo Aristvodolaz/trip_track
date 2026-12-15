@@ -6,6 +6,15 @@ import { hashPassword, verifyPassword } from './password.js';
 import type { AuthUser, Role } from './auth.guards.js';
 import { AuditService } from '../audit/audit.service.js';
 
+// Автокод сотрудника: EMP-XXXXXX, уникален в организации.
+async function freeEmployeeCode(tx: { employee: { findUnique: (args: any) => Promise<unknown> } }, orgId: string): Promise<string> {
+  for (let i = 0; i < 10; i++) {
+    const code = `EMP-${randomBytes(3).toString('hex').toUpperCase()}`;
+    if (!(await tx.employee.findUnique({ where: { orgId_code: { orgId, code } } }))) return code;
+  }
+  throw new ConflictException('Не удалось подобрать код сотрудника, повторите позже');
+}
+
 const INVITE_TTL_DAYS = 7;
 const MAX_FAILED_LOGINS = 5;
 const LOCK_MINUTES = 15;
@@ -93,17 +102,25 @@ export class AuthService {
     if (await this.prisma.user.findUnique({ where: { email: invitation.email } })) {
       throw new ConflictException('Пользователь с таким email уже есть');
     }
+    const passwordHash = await hashPassword(input.password);
     const user = await this.prisma.$transaction(async (tx) => {
       await tx.invitation.update({ where: { id: invitation.id }, data: { acceptedAt: new Date() } });
-      return tx.user.create({
+      const created = await tx.user.create({
         data: {
           orgId: invitation.orgId,
           email: invitation.email,
           name: input.name,
-          passwordHash: await hashPassword(input.password),
+          passwordHash,
           role: invitation.role,
         },
       });
+      // Наблюдатель — это сотрудник команды: карточка создаётся сразу, ФИО он уже ввёл.
+      if (created.role === 'VIEWER') {
+        await tx.employee.create({
+          data: { orgId: created.orgId, code: await freeEmployeeCode(tx, created.orgId), name: created.name, userId: created.id },
+        });
+      }
+      return created;
     });
     await this.audit.record({ orgId: user.orgId, actorId: user.id, action: 'invitation.accept', entity: 'user', entityId: user.id, details: { role: user.role } });
     return { token: await this.token(user.id, user.orgId, user.role as Role) };

@@ -142,6 +142,7 @@ export function Team({ me }: { me: Me }) {
             key={selected.id}
             employee={selected}
             canEdit={canEdit}
+            selfService={me.role === "VIEWER"}
             onChanged={() => setRefresh((n) => n + 1)}
             onDeleted={() => {
               setSelectedId(null);

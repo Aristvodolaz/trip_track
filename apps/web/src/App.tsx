@@ -16,17 +16,18 @@ import { HelpTip } from "./components/HelpTip";
 
 type Page = "dashboard" | "backlog" | "tasks" | "history" | "plan" | "forecast" | "capacity" | "settings" | "team";
 
-const PAGES: { id: Page; label: string }[] = [
-  { id: "dashboard", label: "Обзор" },
-  { id: "backlog", label: "Бэклог" },
-  { id: "tasks", label: "Задачи" },
-  { id: "plan", label: "План ресурсов" },
-  { id: "forecast", label: "Прогноз" },
-  { id: "capacity", label: "Мощность" },
-  { id: "history", label: "История" },
-  { id: "settings", label: "Настройки" },
-  { id: "team", label: "Команда" },
+const PAGES: { id: Page; label: string; group: string; hint: string }[] = [
+  { id: "dashboard", label: "Обзор", group: "Планирование", hint: "Загрузка команды, сроки и риски одним экраном." },
+  { id: "backlog", label: "Бэклог", group: "Планирование", hint: "Все задачи по приоритету. Здесь видно, что важнее." },
+  { id: "tasks", label: "Задачи", group: "Планирование", hint: "Создание и редактирование задач: срок, трудоёмкость, зависимости." },
+  { id: "plan", label: "План ресурсов", group: "Планирование", hint: "Результат расчёта: кто и когда делает каждую задачу." },
+  { id: "forecast", label: "Прогноз", group: "Анализ", hint: "Вероятность успеть в срок и диапазон дат (P50, P80, P90)." },
+  { id: "capacity", label: "Мощность", group: "Анализ", hint: "Сколько часов доступно команде и сколько уже занято." },
+  { id: "history", label: "История", group: "Администрирование", hint: "Прошлые расчёты и журнал действий (для администратора)." },
+  { id: "settings", label: "Настройки", group: "Администрирование", hint: "Стратегия расчёта, горизонт и лимит времени решателя." },
+  { id: "team", label: "Команда", group: "Администрирование", hint: "Сотрудники, рабочее время, отсутствия, встречи и приглашения." },
 ];
+const GROUPS = ["Планирование", "Анализ", "Администрирование"];
 
 export default function App() {
   const [me, setMe] = useState<Me | null>(null);
@@ -101,10 +102,15 @@ export default function App() {
       <aside className="sidebar">
         <div className="brand">ResourceFlow AI</div>
         <nav>
-          {PAGES.map((p) => (
-            <button key={p.id} className={page === p.id ? "nav active" : "nav"} aria-current={page === p.id ? "page" : undefined} onClick={() => setPage(p.id)}>
-              {p.label}
-            </button>
+          {GROUPS.map((g) => (
+            <div key={g} className="nav-group">
+              <div className="nav-group-title">{g}</div>
+              {PAGES.filter((p) => p.group === g).map((p) => (
+                <button key={p.id} className={page === p.id ? "nav active" : "nav"} aria-current={page === p.id ? "page" : undefined} onClick={() => setPage(p.id)}>
+                  {p.label}
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
         <div className="sidebar-foot">
@@ -121,6 +127,7 @@ export default function App() {
         <header className="topbar">
           <div>
             <h1>{PAGES.find((p) => p.id === page)?.label}</h1>
+            <p className="page-hint">{PAGES.find((p) => p.id === page)?.hint}</p>
             {result && (
               <span className={`status status-${result.status.toLowerCase()}`}>
                 {STATUS_LABEL[result.status] ?? result.status}

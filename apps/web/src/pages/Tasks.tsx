@@ -79,7 +79,7 @@ export function Tasks({ canEdit }: { canEdit: boolean }) {
     <div className="stack">
       {error && <div className="banner error" role="alert">{error}</div>}
 
-      <div className="team-grid">
+      <div className="split-grid">
         <div className="card">
           <h3>Задачи ({tasks.length})</h3>
           <div className="table-wrap">

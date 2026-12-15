@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { SortTh, useSortable } from "../components/SortTable";
 import { PRIORITY_LABEL, TASK_STATUS_LABEL } from "../format";
 import {
   createTask,
@@ -15,6 +16,19 @@ const DEADLINE_LABEL: Record<string, string> = { HARD: "жёсткий", SOFT: "
 const STATUS_TEXT = TASK_STATUS_LABEL;
 const PRIORITY_TEXT = PRIORITY_LABEL;
 
+const PRIORITY_RANK: Record<string, number> = { CRITICAL: 4, HIGH: 3, MEDIUM: 2, LOW: 1 };
+type TaskSortKey = "code" | "title" | "status" | "priority" | "estimate" | "deadline";
+const taskSortValue = (t: TaskRow, k: TaskSortKey): string | number | null => {
+  switch (k) {
+    case "code": return t.code;
+    case "title": return t.title;
+    case "status": return TASK_STATUS_LABEL[t.status] ?? t.status;
+    case "priority": return PRIORITY_RANK[t.priority] ?? 0;
+    case "estimate": return t.estimateHours ?? null;
+    case "deadline": return t.deadline;
+  }
+};
+
 const dateOnly = (d: string | null) => (d ? d.slice(0, 10) : "");
 const parseCodes = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 
@@ -23,6 +37,8 @@ export function Tasks({ canEdit }: { canEdit: boolean }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [refresh, setRefresh] = useState(0);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
 
   // форма создания
   const [code, setCode] = useState("");
@@ -32,6 +48,14 @@ export function Tasks({ canEdit }: { canEdit: boolean }) {
   const [deadlineType, setDeadlineType] = useState<string>("NONE");
   const [priority, setPriority] = useState<string>("MEDIUM");
   const [deps, setDeps] = useState("");
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return tasks.filter(
+      (t) => (!statusFilter || t.status === statusFilter) && (!q || t.code.toLowerCase().includes(q) || t.title.toLowerCase().includes(q)),
+    );
+  }, [tasks, query, statusFilter]);
+  const { sorted, sort, toggle } = useSortable<TaskRow, TaskSortKey>(filtered, { key: "code", asc: true }, taskSortValue);
 
   useEffect(() => {
     listTasks()
@@ -79,14 +103,28 @@ export function Tasks({ canEdit }: { canEdit: boolean }) {
 
       <div className="split-grid">
         <div className="card">
-          <h3>Задачи ({tasks.length})</h3>
+          <h3>Задачи ({filtered.length} из {tasks.length})</h3>
+          <div className="toolbar">
+            <input aria-label="Поиск по коду и названию" placeholder="Поиск по коду и названию" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <select aria-label="Фильтр по статусу" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+              <option value="">Все статусы</option>
+              {TASK_STATUS_OPTIONS.map((s) => <option key={s} value={s}>{STATUS_TEXT[s]}</option>)}
+            </select>
+          </div>
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th scope="col">Код</th><th scope="col">Название</th><th scope="col">Статус</th><th scope="col">Приоритет</th><th scope="col">Оценка, ч</th><th scope="col">Срок</th></tr>
+                <tr>
+                  <SortTh k="code" sort={sort} onSort={toggle}>Код</SortTh>
+                  <SortTh k="title" sort={sort} onSort={toggle}>Название</SortTh>
+                  <SortTh k="status" sort={sort} onSort={toggle}>Статус</SortTh>
+                  <SortTh k="priority" sort={sort} onSort={toggle}>Приоритет</SortTh>
+                  <SortTh k="estimate" sort={sort} onSort={toggle}>Оценка, ч</SortTh>
+                  <SortTh k="deadline" sort={sort} onSort={toggle}>Срок</SortTh>
+                </tr>
               </thead>
               <tbody>
-                {tasks.map((t) => (
+                {sorted.map((t) => (
                   <tr
                     key={t.id}
                     tabIndex={0}

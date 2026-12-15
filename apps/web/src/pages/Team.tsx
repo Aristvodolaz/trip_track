@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createEmployee, invite, listEmployeesFull, listUsers, type EmployeeFull, type Me } from "../api";
 import { EmployeeDetail } from "../components/EmployeeDetail";
+import { HelpTip } from "../components/HelpTip";
 
 type Role = "ADMIN" | "PLANNER" | "VIEWER";
 const ROLE_LABEL: Record<Role, string> = { ADMIN: "Администратор", PLANNER: "Планировщик", VIEWER: "Наблюдатель" };
@@ -64,13 +65,17 @@ export function Team({ me }: { me: Me }) {
       {isAdmin && (
         <div className="card form">
           <h3>Пригласить пользователя</h3>
+          <p className="section-note">
+            Создайте код приглашения и передайте его коллеге. Он введёт код на экране входа, во вкладке «Принять приглашение».
+          </p>
           <form onSubmit={sendInvite} className="row">
-            <input type="email" placeholder="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-            <select value={role} onChange={(e) => setRole(e.target.value as Role)}>
+            <input type="email" aria-label="email нового пользователя" placeholder="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <select aria-label="роль нового пользователя" value={role} onChange={(e) => setRole(e.target.value as Role)}>
               {(Object.keys(ROLE_LABEL) as Role[]).map((r) => (
                 <option key={r} value={r}>{ROLE_LABEL[r]}</option>
               ))}
             </select>
+            <HelpTip text="Администратор — всё, включая пользователей. Планировщик — сотрудники, задачи и расчёт плана. Наблюдатель — только просмотр." />
             <button className="primary">Создать приглашение</button>
           </form>
           {issued && (
@@ -86,6 +91,7 @@ export function Team({ me }: { me: Me }) {
       {isAdmin && (
         <div className="card">
           <h3>Пользователи</h3>
+          <p className="section-note">Люди, которые входят в систему. Роль определяет, что они могут менять.</p>
           <table>
             <thead><tr><th>Имя</th><th>Email</th><th>Роль</th></tr></thead>
             <tbody>
@@ -104,6 +110,7 @@ export function Team({ me }: { me: Me }) {
       <div className="team-grid">
         <div className="card">
           <h3>Сотрудники ({employees.length})</h3>
+          <p className="section-note">Те, кого планирует система. Выберите сотрудника, чтобы изменить его данные.</p>
           <ul className="plain selectable">
             {employees.map((e) => (
               <li key={e.id}>
@@ -115,8 +122,14 @@ export function Team({ me }: { me: Me }) {
           </ul>
           {canEdit && (
             <form onSubmit={addEmployee} className="stack">
-              <input placeholder="код, например AN-14" value={code} onChange={(e) => setCode(e.target.value)} required />
-              <input placeholder="ФИО или псевдоним" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} />
+              <label>
+                Код <HelpTip text="Короткий уникальный идентификатор, например AN-14. Помогает различать сотрудников с одинаковыми именами." />
+                <input placeholder="например AN-14" value={code} onChange={(e) => setCode(e.target.value)} required />
+              </label>
+              <label>
+                Имя <HelpTip text="Как сотрудник будет отображаться в плане и задачах. Минимум 2 символа." />
+                <input placeholder="ФИО или псевдоним" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} />
+              </label>
               <button className="primary">Добавить сотрудника</button>
             </form>
           )}
@@ -134,7 +147,7 @@ export function Team({ me }: { me: Me }) {
             }}
           />
         ) : (
-          <div className="card muted">Выберите сотрудника или добавьте нового.</div>
+          <div className="card muted">Выберите сотрудника слева. Здесь настраиваются его рабочее время, навыки, отсутствия и регулярные встречи.</div>
         )}
       </div>
     </div>

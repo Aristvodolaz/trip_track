@@ -139,6 +139,11 @@ fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); paddi
 label.check { flex-direction: row !important; align-items: center; gap: 6px; }
 button.small { padding: 3px 11px; font-size: 13px; }
 
+/* Пояснения под заголовками разделов и подписи полей в простых формах */
+.section-note { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.stack label, .row label { display: inline-flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.row label.small { flex-direction: row; align-items: center; gap: 6px; }
+
 /* Всплывающие подсказки (HelpTip) */
 .help { display: inline-flex; position: relative; vertical-align: middle; margin-left: 6px; }
 .help-btn {

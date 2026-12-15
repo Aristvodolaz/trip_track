@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { HelpTip } from "./HelpTip";
 import {
   addAbsence,
   addMeeting,
@@ -112,30 +113,32 @@ export function EmployeeDetail({
       {error && <div className="banner error" role="alert">{error}</div>}
       {saved && <div className="banner">Сохранено</div>}
 
+      <p className="section-note">Изменения попадут в следующий расчёт плана. Подсказка «?» объясняет каждое поле.</p>
+
       <form className="form" onSubmit={save}>
-        <label>Имя<input value={name} onChange={(e) => setName(e.target.value)} disabled={!canEdit} minLength={2} required /></label>
-        <label>Отдел<input value={department} onChange={(e) => setDepartment(e.target.value)} disabled={!canEdit} /></label>
-        <label>Роль<input value={role} onChange={(e) => setRole(e.target.value)} disabled={!canEdit} /></label>
-        <label>Навыки (название:уровень через запятую)
+        <label>Имя <HelpTip text="Как сотрудник отображается в плане и задачах." /><input value={name} onChange={(e) => setName(e.target.value)} disabled={!canEdit} minLength={2} required /></label>
+        <label>Отдел <HelpTip text="Необязательно. Для справки, например «Аналитика»." /><input value={department} onChange={(e) => setDepartment(e.target.value)} disabled={!canEdit} /></label>
+        <label>Должность <HelpTip text="Например, «Аналитик». Это не роль доступа в системе: её задают в блоке «Пользователи»." /><input value={role} onChange={(e) => setRole(e.target.value)} disabled={!canEdit} /></label>
+        <label>Навыки <HelpTip text="Через запятую: название и уровень от 1 до 5, например SQL:4, BPMN:3. Учитываются, если в настройках выбран режим «С учётом компетенций»." />
           <input value={skills} onChange={(e) => setSkills(e.target.value)} disabled={!canEdit} placeholder="SQL:4, BPMN:3" />
         </label>
-        <label>Фокус-фактор, %
+        <label>Фокус-фактор, % <HelpTip text="Какую долю рабочего времени можно занять задачами. 80% — остальное остаётся на встречи, почту и прочее." />
           <input type="number" min={10} max={100} value={focus} onChange={(e) => setFocus(Number(e.target.value))} disabled={!canEdit} />
         </label>
-        <label>Макс. задач в работе (WIP)
+        <label>Макс. задач в работе (WIP) <HelpTip text="Сколько задач сотрудник может вести одновременно. Больше задач планировщик не назначит." />
           <input type="number" min={1} max={20} value={maxWip} onChange={(e) => setMaxWip(Number(e.target.value))} disabled={!canEdit} />
         </label>
-        <label>Начало рабочего дня
+        <label>Начало рабочего дня <HelpTip text="Задачи назначаются только внутри рабочего дня. Шаг — 30 минут." />
           <input type="time" step={1800} value={start} onChange={(e) => setStart(e.target.value)} disabled={!canEdit} />
         </label>
-        <label>Конец рабочего дня
+        <label>Конец рабочего дня <HelpTip text="Должен быть позже начала дня." />
           <input type="time" step={1800} value={end} onChange={(e) => setEnd(e.target.value)} disabled={!canEdit} />
         </label>
-        <label>Смещение от часового пояса организации, ч
+        <label>Смещение от часового пояса организации, ч <HelpTip text="Для сотрудников в другом часовом поясе. 0 — тот же пояс, +3 — на три часа вперёд." />
           <input type="number" min={-12} max={14} step={0.5} value={offset} onChange={(e) => setOffset(Number(e.target.value))} disabled={!canEdit} />
         </label>
         <fieldset>
-          <legend>Рабочие дни</legend>
+          <legend>Рабочие дни <HelpTip text="В отмеченные дни задачи могут назначаться. В выходные сотрудник не загружается, если не отмечен." /></legend>
           {WEEKDAYS.map((w, i) => (
             <label key={w} className="check">
               <input type="checkbox" checked={workDays.includes(i)} onChange={() => setWorkDays(toggle(workDays, i))} disabled={!canEdit} /> {w}
@@ -155,7 +158,8 @@ export function EmployeeDetail({
       </form>
 
       <h4>Отсутствия</h4>
-      {employee.absences.length === 0 && <p className="muted small">Нет отсутствий.</p>}
+      <p className="section-note">Отпуск, больничный или другой период недоступности. В эти даты задачи сотруднику не назначаются.</p>
+      {employee.absences.length === 0 && <p className="muted small">Нет отсутствий. Добавьте, если сотрудник в отпуске или на больничном.</p>}
       <ul className="plain">
         {employee.absences.map((a) => (
           <li key={a.id}>
@@ -171,15 +175,16 @@ export function EmployeeDetail({
             setAbsStart(""); setAbsEnd(""); setAbsReason("");
           });
         }}>
-          <input type="date" value={absStart} onChange={(e) => setAbsStart(e.target.value)} required aria-label="начало отсутствия" />
-          <input type="date" value={absEnd} onChange={(e) => setAbsEnd(e.target.value)} required aria-label="конец отсутствия" />
-          <input placeholder="причина" value={absReason} onChange={(e) => setAbsReason(e.target.value)} />
+          <label className="small">С <input type="date" value={absStart} onChange={(e) => setAbsStart(e.target.value)} required /></label>
+          <label className="small">По <input type="date" value={absEnd} onChange={(e) => setAbsEnd(e.target.value)} required /></label>
+          <label className="small">Причина <input placeholder="например, отпуск" value={absReason} onChange={(e) => setAbsReason(e.target.value)} /></label>
           <button className="primary">Добавить отсутствие</button>
         </form>
       )}
 
       <h4>Регулярные встречи</h4>
-      {employee.meetings.length === 0 && <p className="muted small">Нет встреч.</p>}
+      <p className="section-note">Повторяются в выбранные дни недели. Это время занято, задачи в него не ставятся.</p>
+      {employee.meetings.length === 0 && <p className="muted small">Нет встреч. Добавьте созвоны или совещания, чтобы они учитывались в плане.</p>}
       <ul className="plain">
         {employee.meetings.map((m) => (
           <li key={m.id}>
@@ -201,8 +206,8 @@ export function EmployeeDetail({
               <input type="checkbox" checked={mWeekdays.includes(i)} onChange={() => setMWeekdays(toggle(mWeekdays, i))} /> {w}
             </label>
           ))}
-          <input type="time" step={1800} value={mStart} onChange={(e) => setMStart(e.target.value)} aria-label="начало встречи" />
-          <input type="number" min={30} max={480} step={30} value={mDuration} onChange={(e) => setMDuration(Number(e.target.value))} aria-label="длительность, мин" />
+          <label className="small">Начало <input type="time" step={1800} value={mStart} onChange={(e) => setMStart(e.target.value)} /></label>
+          <label className="small">Длительность, мин <input type="number" min={30} max={480} step={30} value={mDuration} onChange={(e) => setMDuration(Number(e.target.value))} /></label>
           <button className="primary">Добавить встречу</button>
         </form>
       )}
